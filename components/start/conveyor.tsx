@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
 import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
-import { LOWER, MarkGradients, UPPER } from "@/components/start/mark";
+import { MarkBody } from "@/components/start/mark";
 import { bandCards } from "@/lib/start";
 
 /* Mittellinie des Bandes: Gerade, Bogen, Gerade, Auslauf. Längen in SVG-Einheiten. */
@@ -79,24 +79,22 @@ export function Conveyor() {
     };
   }, [running]);
 
+  // Das Band neigt sich ein paar Grad zur Maus.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || document.documentElement.classList.contains("reduce-motion")) return;
+    const move = (e: PointerEvent) => {
+      el.style.setProperty("--ry", `${((e.clientX / window.innerWidth - 0.5) * 16).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((0.5 - e.clientY / window.innerHeight) * 12).toFixed(2)}deg`);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
   return (
-    <div ref={root} className="st-band">
+    <div ref={root} className="st-band" data-paused={!running}>
       <svg viewBox="236 290 640 536" role="img" aria-label="Das Logo als laufendes Band: Oben kommen Anfragen hinein, unten kommen Aufträge heraus.">
-        <defs>
-          <MarkGradients id={id} />
-          <mask id={`${id}-mu`} maskUnits="userSpaceOnUse" x="236" y="290" width="640" height="536">
-            <path className="st-draw st-draw-1" pathLength={1} d="M280 364H664A105 105 0 0 1 664 580" fill="none" stroke="#fff" strokeWidth="190" />
-          </mask>
-          <mask id={`${id}-ml`} maskUnits="userSpaceOnUse" x="200" y="290" width="676" height="600">
-            <path className="st-draw st-draw-2" pathLength={1} d="M655 400A87 87 0 0 1 655 574H534C415 574 310 682 250 840" fill="none" stroke="#fff" strokeWidth="200" />
-          </mask>
-        </defs>
-        <g mask={`url(#${id}-mu)`}>
-          <path d={UPPER} fill={`url(#${id}-u)`} />
-        </g>
-        <g mask={`url(#${id}-ml)`}>
-          <path d={LOWER} fill={`url(#${id}-l)`} />
-        </g>
+        <MarkBody id={id} draw sweep />
         <g className="st-cards">
           {bandCards.map((c, i) => {
             const p = pose((START + i / bandCards.length) % 1);

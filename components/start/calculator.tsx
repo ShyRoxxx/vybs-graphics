@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
+import { useCount } from "@/components/start/hooks";
 
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
@@ -34,6 +35,7 @@ export function Calculator() {
   const [value, setValue] = useState(1500);
   const lost = Math.min(lostRaw, total);
   const sum = Math.round((lost * rate * value) / 10);
+  const shown = useCount(sum);
 
   return (
     <div className="st-calc">
@@ -44,8 +46,11 @@ export function Calculator() {
         <Slider label="So viel bringt dir ein Auftrag" value={value} min={100} max={10000} step={100} text={euro.format(value)} onChange={setValue} />
       </div>
       <div className="st-calc-out">
-        <p aria-live="polite">
-          <strong>{euro.format(sum)}</strong>
+        <p>
+          <strong aria-hidden="true">{euro.format(shown)}</strong>
+          <span className="st-sr" aria-live="polite">
+            {euro.format(sum)}
+          </span>
           <span>im Monat stecken in Anfragen, um die sich keiner mehr kümmert.</span>
         </p>
         <div className="st-dots" aria-hidden="true">

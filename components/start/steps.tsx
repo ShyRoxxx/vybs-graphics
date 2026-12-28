@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { BellRingingIcon } from "@phosphor-icons/react/dist/ssr/BellRinging";
 import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
@@ -132,6 +133,8 @@ export function Steps() {
   const svg = useRef<SVGSVGElement>(null);
   const path = useRef<SVGPathElement>(null);
   const grad = useRef<SVGLinearGradientElement>(null);
+  const token = useRef<SVGGElement>(null);
+  const label = useRef<SVGTextElement>(null);
 
   useEffect(() => {
     const el = root.current;
@@ -140,12 +143,22 @@ export function Steps() {
     const reduce = document.documentElement.classList.contains("reduce-motion");
     const arts = Array.from(el.querySelectorAll<HTMLElement>(".st-step-art"));
     let frame = 0;
+    let total = 0;
+    let centers: number[] = [];
 
     const draw = () => {
       frame = 0;
       const r = el.getBoundingClientRect();
       const p = reduce ? 1 : Math.max(0, Math.min(1, (window.innerHeight * 0.75 - r.top) / r.height));
       line.style.strokeDashoffset = String(1 - p);
+      // An der Spitze reist die Anfrage mit und bekommt hinter jedem Bild ihren neuen Namen.
+      if (token.current && label.current && total) {
+        const at = line.getPointAtLength(total * p);
+        token.current.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+        token.current.setAttribute("opacity", p > 0.01 && p < 0.995 ? "1" : "0");
+        const step = centers.filter((c) => c < at.y).length - 1;
+        label.current.textContent = steps[Math.max(0, step)].token;
+      }
     };
     const measure = () => {
       const box = el.getBoundingClientRect();
@@ -164,6 +177,8 @@ export function Steps() {
       svg.current?.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
       line.setAttribute("d", d);
       grad.current?.setAttribute("y2", String(box.height));
+      total = line.getTotalLength();
+      centers = mid.map((m) => (m.top + m.bottom) / 2);
       draw();
     };
     const onScroll = () => {
@@ -205,6 +220,12 @@ export function Steps() {
           </linearGradient>
         </defs>
         <path ref={path} pathLength={1} fill="none" stroke="url(#st-snake-g)" />
+        <g ref={token} className="st-token" opacity="0">
+          <rect x="-68" y="-24" width="136" height="48" rx="24" />
+          <text ref={label} y="6" textAnchor="middle">
+            {steps[0].token}
+          </text>
+        </g>
       </svg>
       <ol>
         {steps.map((s, i) => (
@@ -212,7 +233,9 @@ export function Steps() {
             <div className="st-step-text">
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-              <p className="st-module">Baustein {s.module}</p>
+              <p className="st-module">
+                <Link href={`/bausteine/${s.module.toLowerCase()}`}>Baustein {s.module}</Link>
+              </p>
             </div>
             <div className="st-step-art" aria-hidden="true">
               {visuals[i]}

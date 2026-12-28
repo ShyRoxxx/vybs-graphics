@@ -6,19 +6,27 @@ alle Änderungen gegenüber der Demo betreffen Inhalte, Rechtstexte, Funktionen 
 ## Entwurf PRESENCEO (28.12.2026, nicht live)
 
 Vybs Graphics wird zu **PRESENCEO**, einer Software für Leads, Vertrieb, Automatisierung und Auswertung. Grundlage ist
-Phillips Konzept vom 28.12.2026. Bisher gibt es nur die neue Startseite als Entwurf auf dem Arbeitszweig.
+Phillips Konzept vom 28.12.2026. Alles liegt nur auf dem Arbeitszweig.
 
-- Neue Startseite: `app/(start)/` mit eigenem Rahmen und eigenen Stilen (`start.css`), Komponenten in `components/start/`,
-  alle Texte in `lib/start.ts`. Die bisherigen Unterseiten liegen unverändert in `app/(seiten)/`.
-- Leitidee: Das „P“ ist ein Band. Oben laufen Anfragen hinein, unten kommen Aufträge heraus. Dasselbe Band führt durch den
-  Ablauf; Knöpfe und Bausteine haben seine Form (links schräg, rechts rund).
-- Logo in `components/start/mark.tsx` ist aus dem gelieferten Bild nachgezeichnet. Kommt das SVG, dort die Pfade tauschen.
-- Hell ist jetzt Standard, Dunkel in Tiefblau über den Schalter.
-- Die Software gibt es noch nicht. Die Seite sagt das offen („in Planung“) und sammelt Interessenten statt etwas zu verkaufen.
-- Beispiele in den Bildern (Jana Beispiel, 8.400 €, Balken) sind erfunden. Der Rechner nutzt nur Zahlen des Besuchers.
+**Seiten** (`app/(start)/`, Rahmen in `components/start/chrome.tsx`, Texte in `lib/start.ts`, Stile in `components/start/start.css`)
 
-Vor dem Livegang: `noindex` in `app/(start)/page.tsx` entfernen, Unterseiten, Impressum, Datenschutz, strukturierte Daten,
-Icons, Vorschaubild und Domain umstellen, Logo und Preise von Phillip bestätigen lassen.
+- `/` Startseite, `/bausteine/crm|flow|insights|local` je mit einer Demo zum Ausprobieren, `/ueber`, `/kontakt`
+- `/impressum` und `/datenschutz` im neuen Rahmen, Texte unverändert (noch mit „Vybs Graphics“)
+- Die alten Seiten (Leistungen, Portfolio, FAQ, Über mich, kostenloses Beispiel) liegen in `app/(seiten)/` und sind von den neuen aus
+  nicht verlinkt. Ob sie wegfallen, ist noch zu entscheiden.
+
+**Logo**: aus dem gelieferten Bild als Vektor nachgebaut (Form zu 99 % deckungsgleich). Dateien in `public/brand/` (farbig, weiß,
+tiefblau, mit Schriftzug für hellen und dunklen Grund), dazu `app/icon.svg`. Im Code: `components/start/mark.tsx`.
+
+**Bewegung**: Logo rollt sich aus, Lichtlauf auf dem Band, Karten im Kopfbild, Band mit mitreisender Anfrage im Ablauf, vier Teile
+werden zum Logo (`assembly.tsx`), Band beim Seitenwechsel, Konstruktion auf `/ueber`. Ohne Animationsbibliothek. Bei „Bewegung
+reduzieren“ steht alles still und fertig da, das Band im Kopfbild lässt sich anhalten.
+
+**Wichtig**: Die Software gibt es noch nicht. Die Seiten sagen das offen („in Planung“, „soll“) und sammeln Interessenten.
+Alle Namen und Zahlen in den Demos sind erfunden.
+
+**Vor dem Livegang**: `noindex` in `app/(start)/layout.tsx` entfernen, Sitemap, strukturierte Daten, Impressum, Datenschutz und Domain
+umstellen, alte Seiten weiterleiten, Logo und Preise von Phillip bestätigen lassen.
 
 ## Freigaben
 

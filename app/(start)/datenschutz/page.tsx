@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
 import { LegalText } from "@/components/legal-text";
 import { privacy } from "@/lib/legal";
 
@@ -11,15 +10,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <>
-      <PageHero narrow title="Datenschutzerklärung" />
-      <section className="pb-[var(--section)]">
-        <div className="panel-wrap max-w-4xl">
-        <div className="glass-panel">
-          <LegalText sections={privacy} />
-        </div>
-        </div>
-      </section>
-    </>
+    <section className="st-wrap st-legal">
+      <h1>Datenschutz</h1>
+      <LegalText sections={privacy} />
+    </section>
   );
 }

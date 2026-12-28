@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { site } from "@/lib/site";
 import { modules, type ModuleId } from "@/lib/start";
@@ -25,7 +27,8 @@ export function ModulePicker() {
         {modules.map((m) => {
           const on = chosen.includes(m.id);
           return (
-            <button key={m.id} type="button" className="st-mod" aria-pressed={on} onClick={() => toggle(m.id)}>
+            <div key={m.id} className="st-mod-row">
+            <button type="button" className="st-mod" aria-pressed={on} onClick={() => toggle(m.id)}>
               <span className="st-mod-check" aria-hidden="true">
                 <CheckIcon size={18} weight="bold" />
               </span>
@@ -37,6 +40,11 @@ export function ModulePicker() {
                 ))}
               </span>
             </button>
+            <Link href={`/bausteine/${m.id.toLowerCase()}`} className="st-mod-link">
+              Ansehen<span className="st-sr">: {m.id}</span>
+              <ArrowRightIcon size={18} weight="bold" aria-hidden />
+            </Link>
+            </div>
           );
         })}
       </div>
@@ -56,6 +64,10 @@ export function ModulePicker() {
   );
 }
 
+const openMail = (subject: string, lines: string[]) => {
+  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+};
+
 /** Eine Frage statt eines langen Formulars; öffnet wie bisher das E-Mail-Programm des Besuchers. */
 export function Ask() {
   const { chosen } = useContext(Interest);
@@ -64,7 +76,7 @@ export function Ask() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const body = [
+    openMail("PRESENCEO: früh dabei sein", [
       `Hallo ${site.ownerFirstName},`,
       "",
       "ich möchte bei PRESENCEO früh dabei sein.",
@@ -74,8 +86,7 @@ export function Ask() {
       "",
       "Mein Betrieb:",
       "So erreichst du mich am besten:",
-    ].join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("PRESENCEO: früh dabei sein")}&body=${encodeURIComponent(body)}`;
+    ]);
     setSent(true);
   };
 
@@ -90,6 +101,64 @@ export function Ask() {
       </div>
       <p role="status">
         {sent ? "Dein E-Mail-Programm sollte sich geöffnet haben. Schick die Nachricht dort noch ab." : "Öffnet dein E-Mail-Programm mit einer fertigen Nachricht."}
+      </p>
+    </form>
+  );
+}
+
+/** Ausführliche Anfrage auf /kontakt. Verschickt wird aus dem E-Mail-Programm des Besuchers. */
+export function ContactForm() {
+  const { chosen, toggle } = useContext(Interest);
+  const [sent, setSent] = useState(false);
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (k: string) => String(data.get(k) ?? "").trim();
+    openMail(`PRESENCEO: ${get("betrieb") || get("name")}`, [
+      `Hallo ${site.ownerFirstName},`,
+      "",
+      get("nachricht"),
+      "",
+      `Interesse an: ${chosen.length ? list(chosen) : "noch offen"}`,
+      "",
+      get("name"),
+      get("betrieb"),
+    ]);
+    setSent(true);
+  };
+
+  return (
+    <form className="st-form-big" onSubmit={submit}>
+      <fieldset>
+        <legend>Was interessiert dich?</legend>
+        <div className="st-pick">
+          {modules.map((m) => (
+            <button key={m.id} type="button" aria-pressed={chosen.includes(m.id)} onClick={() => toggle(m.id)}>
+              {m.id}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="st-fields">
+        <p>
+          <label htmlFor="k-name">Dein Name</label>
+          <input id="k-name" name="name" required autoComplete="name" />
+        </p>
+        <p>
+          <label htmlFor="k-betrieb">Dein Betrieb</label>
+          <input id="k-betrieb" name="betrieb" autoComplete="organization" />
+        </p>
+      </div>
+      <p>
+        <label htmlFor="k-text">Was läuft bei dir gerade nicht rund?</label>
+        <textarea id="k-text" name="nachricht" rows={5} required />
+      </p>
+      <button type="submit" className="st-btn">
+        <span>E-Mail vorbereiten</span>
+      </button>
+      <p role="status" className="st-form-note">
+        {sent ? "Dein E-Mail-Programm sollte sich geöffnet haben. Schick die Nachricht dort noch ab." : "Öffnet dein E-Mail-Programm mit einer fertigen Nachricht. Hier wird nichts gespeichert."}
       </p>
     </form>
   );
