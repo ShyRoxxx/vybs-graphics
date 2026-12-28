@@ -79,21 +79,9 @@ export function Conveyor() {
     };
   }, [running]);
 
-  // Das Band neigt sich ein paar Grad zur Maus.
-  useEffect(() => {
-    const el = root.current;
-    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || document.documentElement.classList.contains("reduce-motion")) return;
-    const move = (e: PointerEvent) => {
-      el.style.setProperty("--ry", `${((e.clientX / window.innerWidth - 0.5) * 16).toFixed(2)}deg`);
-      el.style.setProperty("--rx", `${((0.5 - e.clientY / window.innerHeight) * 12).toFixed(2)}deg`);
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, []);
-
   return (
     <div ref={root} className="st-band" data-paused={!running}>
-      <svg viewBox="236 290 640 536" role="img" aria-label="Das Logo als laufendes Band: Oben kommen Anfragen hinein, unten kommen Aufträge heraus.">
+      <svg viewBox="236 290 640 536" role="img" aria-label="Laufendes Band in Form des Logos: Oben kommen Anfragen hinein, unten Aufträge heraus.">
         <MarkBody id={id} draw sweep />
         <g className="st-cards">
           {bandCards.map((c, i) => {

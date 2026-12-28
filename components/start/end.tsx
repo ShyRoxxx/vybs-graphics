@@ -1,23 +1,25 @@
-import { Ask } from "@/components/start/interest";
-import { InView } from "@/components/start/in-view";
-import { Mark } from "@/components/start/mark";
+import type { ReactNode } from "react";
+import { Ask, StickyCta } from "@/components/start/ask";
 import { site } from "@/lib/site";
+import type { ModuleId } from "@/lib/start";
 
-/** Abschluss jeder Seite: eine Frage, ein Knopf. */
-export function End({ title, text }: { title: string; text: string }) {
+/** Abschluss: links die Anfrage, rechts was vorher noch hilft (Fragen oder die anderen Teile). */
+export function End({ topic, children }: { topic?: ModuleId; children: ReactNode }) {
   return (
     <section id="anfrage" className="st-end" aria-labelledby="anfrage-t">
-      <InView className="st-end-art" amount={0.2}>
-        <Mark draw sweep />
-      </InView>
       <div className="st-wrap">
-        <h2 id="anfrage-t">{title}</h2>
-        <p className="st-end-sub">{text}</p>
-        <Ask />
-        <p className="st-end-alt">
-          Lieber direkt? <a href={site.phoneHref}>{site.phone}</a> oder <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
+        <div>
+          <h2 id="anfrage-t">Sag Phillip, was du brauchst</h2>
+          <p>PRESENCEO ist noch in Planung. Was du jetzt schreibst, fließt mit ein.</p>
+          <Ask topic={topic} />
+          <p className="st-direct">
+            <a href={site.phoneHref}>{site.phone}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </div>
+        {children}
       </div>
+      <StickyCta />
     </section>
   );
 }

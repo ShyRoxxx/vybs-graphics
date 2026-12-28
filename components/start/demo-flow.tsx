@@ -7,7 +7,7 @@ import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 const triggers = ["Anfrage über die Website", "Verpasster Anruf", "Angebot angenommen"] as const;
 const actions = [
   { id: "lead", label: "Als Lead anlegen", done: "Jana Beispiel ist im System." },
-  { id: "danke", label: "Bestätigung schicken", done: "Jana weiß, dass du dich meldest." },
+  { id: "danke", label: "Bestätigung schicken", done: "Jana hat eine E-Mail bekommen." },
   { id: "team", label: "An Mitarbeiter geben", done: "Tom hat eine neue Aufgabe." },
   { id: "erinnern", label: "Nach 3 Tagen erinnern", done: "Erinnerung für Tom steht." },
   { id: "chef", label: "Dich informieren", done: "Du hast eine kurze Nachricht bekommen." },
@@ -94,7 +94,7 @@ export function FlowDemo() {
           {chosen.length === 0
             ? "Wähl links mindestens einen Schritt aus."
             : step >= chosen.length
-              ? `Fertig. ${chosen.length === 1 ? "Ein Handgriff" : `${chosen.length} Handgriffe`}, um die du dich nicht kümmern musstest.`
+              ? `Fertig. ${chosen.length} ${chosen.length === 1 ? "Schritt" : "Schritte"} automatisch erledigt.`
               : ""}
         </p>
       </div>

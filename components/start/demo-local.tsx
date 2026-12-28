@@ -26,7 +26,7 @@ export function LocalDemo() {
     <div className="st-loc">
       <div>
         <p className="st-loc-sum">
-          <strong>{percent} %</strong> {full ? "ausgefüllt. So findet dich jemand und weiß sofort Bescheid." : "ausgefüllt"}
+          <strong>{percent} %</strong> {full ? "ausgefüllt. Es fehlt nichts mehr." : "ausgefüllt"}
         </p>
         <span className="st-loc-bar" aria-hidden="true">
           <i style={{ scale: `${on.length / parts.length} 1` }} />

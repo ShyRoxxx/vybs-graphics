@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { BellRingingIcon } from "@phosphor-icons/react/dist/ssr/BellRinging";
@@ -20,6 +20,7 @@ const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR"
 
 export function CrmDemo() {
   const [leads, setLeads] = useState(start);
+  const board = useRef<HTMLDivElement>(null);
   const [over, setOver] = useState<number | null>(null);
   const won = leads.filter((l) => l.at === LAST).reduce((s, l) => s + l.value, 0);
   const open = leads.filter((l) => l.at < LAST).reduce((s, l) => s + l.value, 0);
@@ -31,7 +32,13 @@ export function CrmDemo() {
     if (!document.startViewTransition || reduced()) return setLeads(next);
     document.startViewTransition(() => flushSync(() => setLeads(next)));
   };
-  const move = (id: number, at: number) => change(leads.map((l) => (l.id === id ? { ...l, at } : l)));
+  const move = (id: number, at: number) => {
+    change(leads.map((l) => (l.id === id ? { ...l, at } : l)));
+    // Am Handy liegen die Spalten nebeneinander: zur Zielspalte mitlaufen
+    const b = board.current;
+    const col = b?.children[at] as HTMLElement | undefined;
+    if (b && col && b.scrollWidth > b.clientWidth) b.scrollTo({ left: col.offsetLeft - b.offsetLeft, behavior: reduced() ? "auto" : "smooth" });
+  };
   const drop = (e: DragEvent, at: number) => {
     e.preventDefault();
     setOver(null);
@@ -52,7 +59,7 @@ export function CrmDemo() {
           Von vorn
         </button>
       </div>
-      <div className="st-crm-board">
+      <div ref={board} className="st-crm-board">
         {columns.map((c, i) => {
           const mine = leads.filter((l) => l.at === i);
           return (

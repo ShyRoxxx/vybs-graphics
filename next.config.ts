@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  /* Seiten aus der Zeit als Vybs Graphics */
+  async redirects() {
+    return [
+      { source: "/leistungen", destination: "/", permanent: true },
+      { source: "/portfolio", destination: "/", permanent: true },
+      { source: "/faq", destination: "/#fragen", permanent: true },
+      { source: "/ueber-mich", destination: "/ueber", permanent: true },
+      { source: "/kostenloses-beispiel", destination: "/kontakt", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

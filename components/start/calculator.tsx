@@ -41,9 +41,9 @@ export function Calculator() {
     <div className="st-calc">
       <div className="st-calc-in">
         <Slider label="Anfragen im Monat" value={total} min={5} max={60} step={1} text={String(total)} onChange={setTotal} />
-        <Slider label="Davon bleiben ohne Antwort oder Nachfassen" value={lost} min={0} max={total} step={1} text={String(lost)} onChange={setLost} />
-        <Slider label="So viele von 10 Anfragen werden sonst ein Auftrag" value={rate} min={1} max={9} step={1} text={`${rate} von 10`} onChange={setRate} />
-        <Slider label="So viel bringt dir ein Auftrag" value={value} min={100} max={10000} step={100} text={euro.format(value)} onChange={setValue} />
+        <Slider label="Davon nicht beantwortet oder nachgefasst" value={lost} min={0} max={total} step={1} text={String(lost)} onChange={setLost} />
+        <Slider label="Von 10 Anfragen werden sonst zum Auftrag" value={rate} min={1} max={9} step={1} text={String(rate)} onChange={setRate} />
+        <Slider label="Durchschnittlicher Auftragswert" value={value} min={100} max={10000} step={100} text={euro.format(value)} onChange={setValue} />
       </div>
       <div className="st-calc-out">
         <p>
@@ -51,14 +51,14 @@ export function Calculator() {
           <span className="st-sr" aria-live="polite">
             {euro.format(sum)}
           </span>
-          <span>im Monat stecken in Anfragen, um die sich keiner mehr kümmert.</span>
+          <span>Umsatz im Monat, der dir möglicherweise entgeht</span>
         </p>
-        <div className="st-dots" aria-hidden="true">
-          {Array.from({ length: total }, (_, i) => (
-            <i key={i} data-lost={i >= total - lost} />
-          ))}
-        </div>
-        <small>Gerechnet mit deinen Zahlen. Ein Versprechen ist das nicht.</small>
+        <small>
+          {lost} Anfragen, davon {rate} von 10 als Auftrag zu je {euro.format(value)}
+        </small>
+        <a href="#anfrage" className="st-btn">
+          <span>Früh dabei sein</span>
+        </a>
       </div>
     </div>
   );
