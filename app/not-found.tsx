@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { featuredWorks } from "@/lib/content";
 import { primaryCta } from "@/lib/site";
+import { SiteChrome } from "@/components/site-chrome";
 
 export default function NotFound() {
   const w = featuredWorks[1];
   return (
+    <SiteChrome>
     <section className="relative flex min-h-dvh items-center overflow-hidden pt-24">
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="relative">
@@ -30,5 +32,6 @@ export default function NotFound() {
         </div>
       </div>
     </section>
+    </SiteChrome>
   );
 }

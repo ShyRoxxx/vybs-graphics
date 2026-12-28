@@ -3,6 +3,23 @@
 Stand: 12. Oktober 2026. Livegang-Stand, alle Freigaben liegen vor. Design ist eingefroren (Design-Freeze),
 alle Änderungen gegenüber der Demo betreffen Inhalte, Rechtstexte, Funktionen und Technik.
 
+## Entwurf PRESENCEO (28.12.2026, nicht live)
+
+Vybs Graphics wird zu **PRESENCEO**, einer Software für Leads, Vertrieb, Automatisierung und Auswertung. Grundlage ist
+Phillips Konzept vom 28.12.2026. Bisher gibt es nur die neue Startseite als Entwurf auf dem Arbeitszweig.
+
+- Neue Startseite: `app/(start)/` mit eigenem Rahmen und eigenen Stilen (`start.css`), Komponenten in `components/start/`,
+  alle Texte in `lib/start.ts`. Die bisherigen Unterseiten liegen unverändert in `app/(seiten)/`.
+- Leitidee: Das „P“ ist ein Band. Oben laufen Anfragen hinein, unten kommen Aufträge heraus. Dasselbe Band führt durch den
+  Ablauf; Knöpfe und Bausteine haben seine Form (links schräg, rechts rund).
+- Logo in `components/start/mark.tsx` ist aus dem gelieferten Bild nachgezeichnet. Kommt das SVG, dort die Pfade tauschen.
+- Hell ist jetzt Standard, Dunkel in Tiefblau über den Schalter.
+- Die Software gibt es noch nicht. Die Seite sagt das offen („in Planung“) und sammelt Interessenten statt etwas zu verkaufen.
+- Beispiele in den Bildern (Jana Beispiel, 8.400 €, Balken) sind erfunden. Der Rechner nutzt nur Zahlen des Besuchers.
+
+Vor dem Livegang: `noindex` in `app/(start)/page.tsx` entfernen, Unterseiten, Impressum, Datenschutz, strukturierte Daten,
+Icons, Vorschaubild und Domain umstellen, Logo und Preise von Phillip bestätigen lassen.
+
 ## Freigaben
 
 - Preise (`lib/content.ts`, `priceItems`) und Portfolio (fünf Projekte, Kennzeichnung „Kundenprojekt“, gezeigte
