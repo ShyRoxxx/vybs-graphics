@@ -1,13 +1,14 @@
 /*
- * PRESENCEO. Helle, ruhige Seite: eine Hintergrundfarbe, weiße Flächen, Blau nur für Knöpfe und Hervorgehobenes, Nachtblau am Ende.
+ * PRESENCEO. Farben aus dem Logo: eisblaue Seite, weiße Flächen, Tiefblau am Anfang und am Ende jeder Startseite.
+ * Die Form des Bandes (links schräg, rechts rund) gehört nur den Knöpfen und Auswahlfeldern.
  */
 .st {
-  --bg: #f4f7fb;
+  --bg: #edf4fc;
   --well: #ffffff;
   --card: #ffffff;
   --fg: #061a4a;
   --fg-2: #45587f;
-  --line: #d8e1ed;
+  --line: #c9d9ed;
   --act: #0153dd;
   --act-hover: #0043b8;
   --act-fg: #ffffff;
@@ -108,38 +109,47 @@
   top: 1rem;
 }
 
-/* Nachtblauer Abschluss, in Hell und Dunkel gleich */
+/* Tiefblaue Flächen, in Hell und Dunkel gleich */
 .st .st-blue {
   --fg: #ffffff;
-  --fg-2: #b9c8e6;
-  --line: #2c4175;
-  --card: #0f2759;
-  --act: #ffffff;
-  --act-hover: #dcebff;
-  --act-fg: #061a4a;
-  background: #061a4a;
+  --fg-2: #cfe2ff;
+  --line: #3a63c4;
+  --card: #0b3bb0;
+  --act: #ade0ff;
+  --act-hover: #ffffff;
+  --act-fg: #002d9f;
+  background: #002d9f;
   color: #fff;
 }
 .st .st-blue input {
-  border-color: #7f97c9;
+  border-color: #8fb8f5;
 }
 
 /* ---------------------------------------------------------------- Knopf */
 .st-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0 1.5rem;
-  border-radius: 0.5rem;
-  background: var(--act);
+  padding: 0 1.7rem 0 2.2rem;
   color: var(--act-fg);
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
+  isolation: isolate;
+}
+.st-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--act);
+  border-radius: 0 999px 999px 0;
+  clip-path: polygon(1.35rem 0, 100% 0, 100% 100%, 0 100%);
   transition: background-color 0.2s;
 }
-.st-btn:hover {
+.st-btn:hover::before {
   background: var(--act-hover);
 }
 .st-btn:disabled {
@@ -148,8 +158,11 @@
 }
 .st-btn-s {
   min-height: 2.75rem;
-  padding: 0 1.1rem;
+  padding: 0 1.25rem 0 1.8rem;
   font-size: 1rem;
+}
+.st-btn-s::before {
+  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
 }
 .st-btn-ico {
   display: inline-flex;
@@ -282,53 +295,29 @@
 }
 
 /* ---------------------------------------------------------------- Startbild */
-.st-open {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+.st-stage {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 5.5vw, 5rem) 11.5rem;
 }
-.st-open .st-lead {
-  margin-top: 0;
+.st-stage .st-wrap {
+  position: relative;
+}
+.st .st-stage h1 {
+  max-width: 9.2em;
+  font-size: clamp(2.875rem, 1.6rem + 5.4vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.st-over {
+  position: relative;
+  margin-top: -9rem;
 }
 .st-caption {
   margin-top: 0.9rem;
   font-size: 1rem;
   color: var(--fg-2);
 }
-.st-two {
-  display: grid;
-  gap: 1.75rem;
-}
-.st-two .st-lead {
-  margin-top: 0.75rem;
-  font-size: 1.0625rem;
-}
-.st-list {
-  border-top: 1px solid var(--line);
-}
-.st-list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0 1.25rem;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--line);
-}
-.st-list b {
-  font-size: 1.125rem;
-}
-.st-list span {
-  grid-column: 1;
-  color: var(--fg-2);
-}
-.st-list svg {
-  grid-area: 1 / 2 / 3 / 3;
-  color: var(--act);
-}
-.st-list a:hover b {
-  color: var(--act);
-}
-
 .st-ask {
   max-width: 36rem;
   margin-top: 1.75rem;
@@ -366,6 +355,90 @@
   font-size: 1rem;
   color: var(--fg-2);
 }
+.st-band {
+  display: none; /* erst auf breiten Bildschirmen, sonst läuft es hinter den Text */
+  position: absolute;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-draw {
+    stroke-dasharray: 1;
+    animation: st-draw 2.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+}
+@keyframes st-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* ---------------------------------------------------------------- Übersicht der Teile */
+.st-parts {
+  display: grid;
+  gap: 2.5rem;
+}
+.st .st-parts h3 {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.st-first {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1rem;
+  background: #ade0ff;
+  color: #061a4a;
+}
+.st-first ul {
+  font-size: 1.1875rem;
+  line-height: 1.9;
+}
+.st-first > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  font-weight: 700;
+}
+.st-parts svg {
+  transition: translate 0.25s var(--out);
+}
+.st-parts a:hover svg {
+  translate: 4px 0;
+}
+.st-parts > div p {
+  margin-top: 0.5rem;
+  color: var(--fg-2);
+}
+.st-parts > div ul {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.st-parts li a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 1.25rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.st-parts li b {
+  font-size: 1.25rem;
+}
+.st-parts li span {
+  grid-column: 1;
+  color: var(--fg-2);
+}
+.st-parts li svg {
+  grid-area: 1 / 2 / 3 / 3;
+  color: var(--act);
+}
+
 /* ---------------------------------------------------------------- Rechner */
 .st-calc {
   display: grid;
@@ -1159,20 +1232,18 @@
   .st-menu-btn {
     display: none;
   }
-  .st-open {
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: start;
+  .st-stage {
+    padding-bottom: 14rem;
+  }
+  .st-band {
+    right: max(-7rem, -7vw);
+    display: block;
+    top: clamp(1.5rem, 3vw, 3rem);
+    width: min(47vw, 45rem);
+  }
+  .st-parts {
+    grid-template-columns: 0.85fr 1.15fr;
     gap: 4rem;
-  }
-  .st-two {
-    grid-template-columns: 0.75fr 1.25fr;
-    gap: 5rem;
-  }
-  .st-app {
-    grid-template-columns: 13rem 1fr;
-  }
-  .st-app-side {
-    display: grid;
   }
   .st-calc,
   .st-end > .st-wrap,
@@ -1181,6 +1252,12 @@
   .st-contact {
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
+  }
+  .st-app {
+    grid-template-columns: 13rem 1fr;
+  }
+  .st-app-side {
+    display: grid;
   }
   .st-crm-board {
     grid-auto-columns: 1fr;

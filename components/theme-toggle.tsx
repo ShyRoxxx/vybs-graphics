@@ -6,7 +6,7 @@ import { SunIcon } from "@phosphor-icons/react/dist/ssr/Sun";
 
 export type Theme = "dark" | "light";
 export const THEME_KEY = "theme";
-export const THEME_COLORS: Record<Theme, string> = { dark: "#04123a", light: "#f4f7fb" };
+export const THEME_COLORS: Record<Theme, string> = { dark: "#04123a", light: "#edf4fc" };
 
 /* The inline script in app/layout.tsx sets data-theme before the first paint; this only reads and flips it. */
 function subscribe(cb: () => void) {
