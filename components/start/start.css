@@ -933,6 +933,9 @@ html.reduce-motion .st-pause {
   fill: #fff;
   transition: opacity 0.35s;
 }
+.st-asm [data-piece="INSIGHTS"] text {
+  font-size: 26px;
+}
 .st-asm text[data-on="light"] {
   fill: #061a4a;
 }
