@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#edf4fc", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f4f7fb", width: "device-width", initialScale: 1 };
 
 const motionScript = `(function(){try{var c=document.documentElement.classList;if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('reduce-motion');c.add('js')}catch(e){}})();`;
 
 /* Hell ist Standard, eine gespeicherte Wahl geht vor. Läuft vor dem ersten Zeichnen, damit nichts aufblitzt. */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='light'?'#edf4fc':'#04123a')}}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='light'?'#f4f7fb':'#04123a')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

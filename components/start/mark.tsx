@@ -58,21 +58,3 @@ export function Mark() {
     </svg>
   );
 }
-
-/** Großes Band im Startbereich. Rollt sich einmal aus und steht dann still. */
-export function HeroMark() {
-  const id = useId();
-  return (
-    <svg viewBox="262 300 570 516" className="st-band" aria-hidden="true" focusable="false">
-      <defs>
-        <MarkGradients id={id} />
-        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="200" y="280" width="680" height="620">
-          <path className="st-draw" pathLength={1} d="M250 364H664A105 105 0 0 1 664 574H534C415 574 310 682 240 850" fill="none" stroke="#fff" strokeWidth="230" />
-        </mask>
-      </defs>
-      <g mask={`url(#${id}-m)`}>
-        <MarkPaths id={id} />
-      </g>
-    </svg>
-  );
-}

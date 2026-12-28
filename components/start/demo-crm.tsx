@@ -4,6 +4,11 @@ import { useRef, useState, type DragEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { BellRingingIcon } from "@phosphor-icons/react/dist/ssr/BellRinging";
+import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { ChartBarIcon } from "@phosphor-icons/react/dist/ssr/ChartBar";
+import { ChecksIcon } from "@phosphor-icons/react/dist/ssr/Checks";
+import { TrayIcon } from "@phosphor-icons/react/dist/ssr/Tray";
+import { UsersIcon } from "@phosphor-icons/react/dist/ssr/Users";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { reduced, useCount } from "@/components/start/hooks";
 
@@ -13,8 +18,15 @@ const start = [
   { id: 1, job: "Büro-Umzug", who: "Kanzlei Muster", value: 3200, at: 0 },
   { id: 2, job: "Gartenpflege", who: "Familie Beispiel", value: 1150, at: 0 },
   { id: 3, job: "Heizung warten", who: "Café am Markt", value: 640, at: 1 },
-  { id: 4, job: "Badsanierung", who: "Jana Beispiel", value: 8400, at: 2, waits: "seit 5 Tagen offen" },
+  { id: 4, job: "Badsanierung", who: "Jana Beispiel", value: 8400, at: 2, waits: "5 Tage offen" },
   { id: 5, job: "Dachfenster", who: "Herr Muster", value: 2900, at: 3 },
+];
+const side = [
+  { label: "Anfragen", Icon: TrayIcon, on: true },
+  { label: "Kunden", Icon: UsersIcon, on: false },
+  { label: "Angebote", Icon: BriefcaseIcon, on: false },
+  { label: "Aufgaben", Icon: ChecksIcon, on: false },
+  { label: "Auswertung", Icon: ChartBarIcon, on: false },
 ];
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
@@ -47,7 +59,16 @@ export function CrmDemo() {
   };
 
   return (
-    <div className="st-crm">
+    <div className="st-app">
+      <div className="st-app-side" aria-hidden="true">
+        <b>PRESENCEO</b>
+        {side.map(({ label, Icon, on }) => (
+          <span key={label} data-on={on}>
+            <Icon size={18} weight="bold" /> {label}
+          </span>
+        ))}
+      </div>
+      <div className="st-crm">
       <div className="st-crm-sum">
         <p>
           <strong>{euro.format(openShown)}</strong> noch offen
@@ -111,6 +132,7 @@ export function CrmDemo() {
             </section>
           );
         })}
+      </div>
       </div>
     </div>
   );
