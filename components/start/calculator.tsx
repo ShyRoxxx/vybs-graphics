@@ -56,9 +56,6 @@ export function Calculator() {
         <small>
           {lost} Anfragen, davon {rate} von 10 als Auftrag zu je {euro.format(value)}
         </small>
-        <a href="#anfrage" className="st-btn">
-          <span>Früh dabei sein</span>
-        </a>
       </div>
     </div>
   );

@@ -7,7 +7,6 @@ import { FlowDemo } from "@/components/start/demo-flow";
 import { InsightsDemo } from "@/components/start/demo-insights";
 import { LocalDemo } from "@/components/start/demo-local";
 import { End } from "@/components/start/end";
-import { PieceMark } from "@/components/start/mark";
 import { modules, type ModuleId } from "@/lib/start";
 
 type Props = { params: Promise<{ modul: string }> };
@@ -31,17 +30,14 @@ export default async function ModulePage({ params }: Props) {
   return (
     <>
       <section className="st-wrap st-mhero">
-        <div>
-          <h1>{m.title}</h1>
-          <p className="st-lead">{m.intro}</p>
-          <p className="st-actions">
-            <a href="#anfrage" className="st-btn">
-              <span>Früh dabei sein</span>
-            </a>
-            <span>In Planung. {m.when}.</span>
-          </p>
-        </div>
-        <PieceMark piece={m.id} />
+        <h1>{m.title}</h1>
+        <p className="st-lead">{m.intro}</p>
+        <p className="st-actions">
+          <a href="#anfrage" className="st-btn">
+            <span>Früh dabei sein</span>
+          </a>
+          <span>In Planung. {m.when}.</span>
+        </p>
       </section>
 
       <section className="st-demo" aria-labelledby="demo-t">

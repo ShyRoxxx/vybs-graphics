@@ -21,7 +21,7 @@ export function StartHeader() {
     <header className="st-header">
       <div className="st-wrap st-header-in">
         <Link href="/" className="st-brand" aria-label={`${site.name}, zur Startseite`}>
-          <Mark key={path} draw sweep />
+          <Mark />
           <span>{site.name}</span>
         </Link>
         <nav aria-label="Hauptnavigation" className="st-nav">

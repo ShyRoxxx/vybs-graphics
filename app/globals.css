@@ -11,7 +11,7 @@
     color-scheme: light;
     overflow-x: clip;
     scroll-padding-top: 6rem;
-    background: #fff;
+    background: #edf4fc;
     -webkit-text-size-adjust: 100%;
   }
   html[data-theme="dark"] {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Blueprint } from "@/components/start/blueprint";
 
 export const metadata: Metadata = {
   title: "Über Phillip Franke",
@@ -10,8 +9,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <section className="st-wrap st-about">
-      <div>
+    <section className="st-wrap st-page st-about">
         <h1>Warum ich PRESENCEO plane</h1>
         <p className="st-lead">Ich bin Phillip Franke aus Langenhagen.</p>
         <p>Viele Betriebe bekommen genug Anfragen, verlieren aber einen Teil davon wieder. Eine E-Mail geht unter, ein Angebot wird nicht nachgefasst, und am Ende weiß keiner, woher der letzte Auftrag kam.</p>
@@ -22,8 +20,6 @@ export default function AboutPage() {
             <span>Phillip schreiben</span>
           </Link>
         </p>
-      </div>
-      <Blueprint />
     </section>
   );
 }

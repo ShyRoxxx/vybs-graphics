@@ -13,7 +13,9 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - **Schrift:** Funnel Sans. Funnel Display ist wieder raus, weil das „b“ dort wie ein Darstellungsfehler aussieht.
 - **Logo:** aus dem gelieferten Bild als Vektor nachgebaut. Dateien in `public/brand/`, im Code `components/start/mark.tsx`.
 - **Formulare:** öffnen das E-Mail-Programm mit fertiger Nachricht. Kein Server, keine Umgebungsvariablen.
-- **Bewegung:** Logo rollt sich aus, Band im Startbild (anhaltbar), Demos. Bei „Bewegung reduzieren“ steht alles still.
+- **Bewegung und Logo:** bewusst sparsam (Francisco, 28.12.). Das Band im Startbild rollt sich einmal aus und steht dann, sonst bewegt sich nur, was man
+  anklickt. Das Logo steht nur in Kopfzeile, Menü und groß im Startbereich, nie zerteilt.
+- **Startseite:** tiefblauer Startbereich, die CRM-Demo ragt hinein. Eine rein weiße Fassung war Francisco zu brav.
 - **Alte Seiten** (Leistungen, Portfolio, FAQ, Über mich, kostenloses Beispiel) sind entfernt und werden weitergeleitet (`next.config.ts`).
   Bilder und Texte liegen noch in der Git-Historie von `main`.
 - Die Software gibt es noch nicht, die Seiten sagen das offen. Namen und Zahlen in den Demos sind erfunden.

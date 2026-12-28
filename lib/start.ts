@@ -73,14 +73,6 @@ export const modules: Module[] = [
   },
 ];
 
-/** Karten auf dem Band im ersten Bildschirm: oben Anfrage, nach der Falte Auftrag. Beispiele. */
-export const bandCards = [
-  { job: "Badsanierung", from: "über Google" },
-  { job: "Wartung", from: "über die Website" },
-  { job: "Umzug", from: "auf Empfehlung" },
-  { job: "Gartenpflege", from: "über Instagram" },
-] as const;
-
 export const faq = [
   { q: "Kann ich das CRM schon nutzen?", a: "Nein, es ist noch in Planung. Wenn du dich meldest, sagt Phillip dir Bescheid, sobald es losgeht." },
   { q: "Was wird es kosten?", a: "Die Preise stehen noch nicht fest. Geplant ist ein monatlicher Betrag je Teil." },

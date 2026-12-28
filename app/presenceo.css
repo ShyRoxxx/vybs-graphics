@@ -1,18 +1,17 @@
 /*
- * PRESENCEO. Farben aus dem Logo, weiße Seite, dünne Linien statt Schatten.
+ * PRESENCEO. Farben aus dem Logo: eisblaue Seite, weiße Flächen, Tiefblau am Anfang und am Ende jeder Startseite.
  * Die Form des Bandes (links schräg, rechts rund) gehört nur den Knöpfen und Auswahlfeldern.
  */
 .st {
-  --bg: #ffffff;
-  --well: #eff5fc;
+  --bg: #edf4fc;
+  --well: #ffffff;
   --card: #ffffff;
   --fg: #061a4a;
   --fg-2: #45587f;
-  --line: #d3dfee;
+  --line: #c9d9ed;
   --act: #0153dd;
   --act-hover: #0043b8;
   --act-fg: #ffffff;
-  --piece: #d5e3f5;
   --gut: clamp(1.25rem, 4.5vw, 4rem);
   --out: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--bg);
@@ -31,7 +30,6 @@
   --act: #7cc6ff;
   --act-hover: #ade0ff;
   --act-fg: #04123a;
-  --piece: #1a3680;
 }
 .st ::selection {
   background: #ade0ff;
@@ -111,6 +109,22 @@
   top: 1rem;
 }
 
+/* Tiefblaue Flächen, in Hell und Dunkel gleich */
+.st .st-blue {
+  --fg: #ffffff;
+  --fg-2: #cfe2ff;
+  --line: #3a63c4;
+  --card: #0b3bb0;
+  --act: #ade0ff;
+  --act-hover: #ffffff;
+  --act-fg: #002d9f;
+  background: #002d9f;
+  color: #fff;
+}
+.st .st-blue input {
+  border-color: #8fb8f5;
+}
+
 /* ---------------------------------------------------------------- Knopf */
 .st-btn {
   position: relative;
@@ -177,70 +191,6 @@
   border-color: #0153dd;
   background: #0153dd;
   color: #fff;
-}
-
-/* ---------------------------------------------------------------- Logo */
-.st-sweep {
-  stroke-dasharray: 0.09 2;
-  stroke-dashoffset: 0.1;
-  stroke-opacity: 0.4;
-  filter: blur(9px);
-}
-.st-piece-rest {
-  fill: var(--piece);
-}
-.st-piece-on {
-  transition: translate 0.45s var(--out);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .st-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: st-draw 1.1s cubic-bezier(0.5, 0, 0.3, 1) 0.1s forwards;
-  }
-  .st-draw-2 {
-    animation-duration: 1s;
-    animation-delay: 0.95s;
-    animation-timing-function: var(--out);
-  }
-  .st-brand .st-draw {
-    animation-duration: 0.5s;
-  }
-  .st-brand .st-draw-2 {
-    animation-delay: 0.45s;
-  }
-  .st-brand:hover .st-sweep {
-    animation: st-sweep 2s linear;
-  }
-  .st-brand:hover .st-sweep-2 {
-    animation-name: st-sweep-2;
-  }
-}
-@keyframes st-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes st-sweep {
-  30%,
-  100% {
-    stroke-dashoffset: -1.05;
-  }
-}
-@keyframes st-sweep-2 {
-  0%,
-  26% {
-    stroke-dashoffset: 0.1;
-  }
-  56%,
-  100% {
-    stroke-dashoffset: -1.05;
-  }
-}
-@keyframes st-fade {
-  from {
-    opacity: 0;
-  }
 }
 
 /* ---------------------------------------------------------------- Kopf und Menü */
@@ -345,11 +295,30 @@
 }
 
 /* ---------------------------------------------------------------- Startbild */
-.st-hero {
-  display: grid;
-  align-items: center;
-  gap: 2.5rem;
-  padding-block: clamp(2rem, 4.5vw, 4rem);
+.st-stage {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(2.5rem, 5.5vw, 5rem) 11.5rem;
+}
+.st-stage .st-wrap {
+  position: relative;
+}
+.st .st-stage h1 {
+  max-width: 9.2em;
+  font-size: clamp(2.875rem, 1.6rem + 5.4vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.st-over {
+  position: relative;
+  margin-top: -9rem;
+}
+.st-window {
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--well);
+  overflow: hidden;
 }
 .st-ask {
   max-width: 36rem;
@@ -389,114 +358,87 @@
   color: var(--fg-2);
 }
 .st-band {
-  position: relative;
-  width: 100%;
-  max-width: 30rem;
-  margin-inline: auto;
-}
-.st-band > svg {
-  display: block;
-  width: 100%;
+  display: none; /* erst auf breiten Bildschirmen, sonst läuft es hinter den Text */
+  position: absolute;
   height: auto;
-  overflow: visible;
-}
-.st-card rect {
-  fill: #fff;
-  filter: drop-shadow(0 4px 7px rgb(0 28 100 / 0.22));
-}
-.st-card-t {
-  font-size: 17px;
-  font-weight: 700;
-  fill: #061a4a;
-}
-.st-card-s {
-  font-size: 14px;
-  fill: #45587f;
-}
-.st-card circle {
-  fill: #0153dd;
-}
-.st-card path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.st-card-b,
-.st-card[data-done="true"] .st-card-a {
-  visibility: hidden;
-}
-.st-card[data-done="true"] .st-card-b {
-  visibility: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .st-cards {
-    animation: st-fade 0.7s 1.35s both;
+  .st-draw {
+    stroke-dasharray: 1;
+    animation: st-draw 2.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
   }
 }
-.st-pause {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  font-size: 0.9375rem;
-  color: var(--fg-2);
-  cursor: pointer;
+@keyframes st-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-.st-pause:hover {
-  color: var(--fg);
-}
-html.reduce-motion .st-pause {
-  display: none;
-}
-
 /* ---------------------------------------------------------------- Übersicht der Teile */
 .st-parts {
+  display: grid;
+  gap: 2.5rem;
+}
+.st .st-parts h3 {
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.st-first {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1rem;
+  background: #ade0ff;
+  color: #061a4a;
+}
+.st-first ul {
+  font-size: 1.1875rem;
+  line-height: 1.9;
+}
+.st-first > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  font-weight: 700;
+}
+.st-parts svg {
+  transition: translate 0.25s var(--out);
+}
+.st-parts a:hover svg {
+  translate: 4px 0;
+}
+.st-parts > div p {
+  margin-top: 0.5rem;
+  color: var(--fg-2);
+}
+.st-parts > div ul {
+  margin-top: 1.25rem;
   border-top: 1px solid var(--line);
 }
-.st-parts a {
+.st-parts li a {
   display: grid;
-  grid-template-columns: 3.5rem 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.1rem 1rem;
+  gap: 0 1.25rem;
   padding-block: 1.1rem;
   border-bottom: 1px solid var(--line);
 }
-.st-parts a > svg:first-child {
-  grid-row: 1 / 4;
-  width: 3.5rem;
-  height: auto;
-  overflow: visible;
-}
-.st-parts b {
+.st-parts li b {
   font-size: 1.25rem;
 }
-.st-parts span,
-.st-parts small {
-  grid-column: 2;
+.st-parts li span {
+  grid-column: 1;
   color: var(--fg-2);
 }
-.st-parts small {
-  font-size: 1rem;
-}
-.st-parts a > svg:last-child {
-  grid-area: 1 / 3 / 4 / 4;
+.st-parts li svg {
+  grid-area: 1 / 2 / 3 / 3;
   color: var(--act);
-  transition: translate 0.25s var(--out);
-}
-.st-parts a:hover b {
-  color: var(--act);
-}
-.st-parts a:hover > svg:last-child {
-  translate: 4px 0;
-}
-.st-parts a:hover .st-piece-on {
-  translate: 16px -28px;
 }
 
 /* ---------------------------------------------------------------- Rechner */
@@ -574,7 +516,7 @@ html.reduce-motion .st-pause {
 }
 .st-calc-out small {
   display: block;
-  margin-block: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
   font-size: 1rem;
   color: var(--fg-2);
 }
@@ -583,8 +525,6 @@ html.reduce-motion .st-pause {
 .st-end {
   margin-top: clamp(3.5rem, 6vw, 5.5rem);
   padding-block: clamp(3rem, 5vw, 4.5rem);
-  background: var(--well);
-  border-block: 1px solid var(--line);
 }
 .st-end > .st-wrap {
   display: grid;
@@ -705,37 +645,15 @@ html.reduce-motion .st-pause {
   padding-block: clamp(2rem, 4.5vw, 4rem) clamp(4rem, 8vw, 7rem);
 }
 .st-mhero {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2rem;
   padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 .st .st-mhero h1 {
-  max-width: 17ch;
+  max-width: 22ch;
   font-size: clamp(2.25rem, 1.7rem + 2.5vw, 3.75rem);
-}
-.st-mhero > svg {
-  display: none;
-  width: clamp(10rem, 20vw, 17rem);
-  height: auto;
-  overflow: visible;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .st-mhero .st-piece-on {
-    animation: st-dock 0.8s var(--out) 0.2s backwards;
-  }
-}
-@keyframes st-dock {
-  from {
-    translate: 50px -70px;
-    opacity: 0;
-  }
 }
 .st-demo {
   padding-block: clamp(2.25rem, 4vw, 3.5rem);
   background: var(--well);
-  border-block: 1px solid var(--line);
 }
 .st-feats {
   display: grid;
@@ -750,14 +668,12 @@ html.reduce-motion .st-pause {
   margin-top: 0.25rem;
   color: var(--fg-2);
 }
-.st-about,
 .st-contact {
   display: grid;
   align-items: start;
   gap: 3rem;
   padding-block: clamp(2rem, 4.5vw, 4rem) clamp(4rem, 8vw, 7rem);
 }
-.st .st-about h1,
 .st .st-contact h1,
 .st .st-page h1 {
   font-size: clamp(2.25rem, 1.7rem + 2.5vw, 3.75rem);
@@ -765,50 +681,6 @@ html.reduce-motion .st-pause {
 .st-about p:not(.st-lead, .st-actions) {
   max-width: 38rem;
   margin-top: 1.1rem;
-}
-.st-blue {
-  width: 100%;
-  max-width: 34rem;
-  height: auto;
-  margin-inline: auto;
-}
-.st-blue-help > * {
-  fill: none;
-  stroke: var(--act);
-  stroke-width: 1.5;
-  stroke-opacity: 0.45;
-}
-.st-blue-line path {
-  fill: none;
-  stroke: var(--act);
-  stroke-width: 3;
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .st-blue-help > * {
-    stroke-dasharray: 1;
-    animation: st-line 1.1s cubic-bezier(0.5, 0, 0.3, 1) backwards;
-  }
-  .st-blue-line path {
-    stroke-dasharray: 1;
-    animation: st-line 1.3s cubic-bezier(0.5, 0, 0.3, 1) 0.6s backwards, st-hide 0.6s 1.9s backwards;
-  }
-  .st-blue-fill {
-    animation: st-fade 0.8s 1.5s backwards;
-  }
-}
-@keyframes st-line {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes st-hide {
-  from {
-    opacity: 1;
-  }
 }
 .st-form {
   display: grid;
@@ -884,7 +756,7 @@ html.reduce-motion .st-pause {
   transition: background-color 0.2s;
 }
 .st-crm-board section[data-over="true"] {
-  background: var(--piece);
+  background: var(--line);
 }
 .st-crm-board section > p {
   color: var(--fg-2);
@@ -1294,12 +1166,6 @@ html.reduce-motion .st-pause {
     display: none;
   }
 }
-@media (max-width: 699px) {
-  .st-card-a,
-  .st-card-b {
-    transform: scale(1.35);
-  }
-}
 @media (min-width: 560px) {
   .st-ask > div {
     grid-template-columns: 1fr auto;
@@ -1311,9 +1177,6 @@ html.reduce-motion .st-pause {
 @media (min-width: 700px) {
   .st-sticky {
     display: none;
-  }
-  .st-mhero > svg {
-    display: block;
   }
   .st-ins-plot svg {
     width: 100%;
@@ -1336,27 +1199,18 @@ html.reduce-motion .st-pause {
   .st-menu-btn {
     display: none;
   }
-  .st-hero {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 4rem;
+  .st-stage {
+    padding-bottom: 14rem;
   }
   .st-band {
-    max-width: 38rem;
+    right: max(-7rem, -7vw);
+    display: block;
+    top: clamp(1.5rem, 3vw, 3rem);
+    width: min(47vw, 45rem);
   }
-  .st-parts a {
-    grid-template-columns: 4rem 8rem 1fr 9rem auto;
-    gap: 1.5rem;
-  }
-  .st-parts a > svg:first-child {
-    grid-row: auto;
-    width: 4rem;
-  }
-  .st-parts span,
-  .st-parts small {
-    grid-column: auto;
-  }
-  .st-parts a > svg:last-child {
-    grid-area: auto;
+  .st-parts {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 4rem;
   }
   .st-calc,
   .st-end > .st-wrap,
@@ -1365,10 +1219,6 @@ html.reduce-motion .st-pause {
   .st-contact {
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
-  }
-  .st-about {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4rem;
   }
   .st-crm-board {
     grid-auto-columns: 1fr;

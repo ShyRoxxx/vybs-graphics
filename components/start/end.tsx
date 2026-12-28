@@ -6,7 +6,8 @@ import type { ModuleId } from "@/lib/start";
 /** Abschluss: links die Anfrage, rechts was vorher noch hilft (Fragen oder die anderen Teile). */
 export function End({ topic, children }: { topic?: ModuleId; children: ReactNode }) {
   return (
-    <section id="anfrage" className="st-end" aria-labelledby="anfrage-t">
+    <>
+    <section id="anfrage" className="st-end st-blue" aria-labelledby="anfrage-t">
       <div className="st-wrap">
         <div>
           <h2 id="anfrage-t">Sag Phillip, was du brauchst</h2>
@@ -19,7 +20,8 @@ export function End({ topic, children }: { topic?: ModuleId; children: ReactNode
         </div>
         {children}
       </div>
-      <StickyCta />
     </section>
+    <StickyCta />
+    </>
   );
 }

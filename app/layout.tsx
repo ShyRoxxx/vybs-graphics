@@ -5,7 +5,6 @@ import { Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import "./presenceo.css";
 import { StartHeader } from "@/components/start/header";
-import { Mark } from "@/components/start/mark";
 import { site } from "@/lib/site";
 import { modules } from "@/lib/start";
 
@@ -21,12 +20,12 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#edf4fc", width: "device-width", initialScale: 1 };
 
 const motionScript = `(function(){try{var c=document.documentElement.classList;if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('reduce-motion');c.add('js')}catch(e){}})();`;
 
 /* Hell ist Standard, eine gespeicherte Wahl geht vor. Läuft vor dem ersten Zeichnen, damit nichts aufblitzt. */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='light'?'#ffffff':'#04123a')}}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='light'?'#edf4fc':'#04123a')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -44,7 +43,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="st-footer">
           <div className="st-wrap">
             <Link href="/" className="st-brand">
-              <Mark sweep />
               <span>
                 {site.name}
                 <small>{site.claim}</small>
