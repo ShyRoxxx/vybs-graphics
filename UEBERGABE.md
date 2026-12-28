@@ -11,10 +11,11 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
   Bewusst keine langen Scroll-Strecken und keine Abschnitte, die beim Scrollen stehen bleiben (Francisco, 28.12.).
 - **Code:** Texte in `lib/start.ts`, Kontaktdaten in `lib/site.ts`, Stile in `app/presenceo.css`, Komponenten in `components/start/`
 - **Schrift:** Funnel Sans. Funnel Display ist wieder raus, weil das „b“ dort wie ein Darstellungsfehler aussieht.
-- **Logo:** aus dem gelieferten Bild als Vektor nachgebaut. Dateien in `public/brand/`, im Code `components/start/mark.tsx`.
+- **Logo (28.12., Auswahl von Francisco und Phillip):** Balken und Kreis ergeben ein „p“, Schriftzug klein in Urbanist. Nach dem gelieferten Bild als
+  sauberer Vektor gezeichnet. Dateien in `public/brand/`, im Code `components/start/mark.tsx`. Das frühere Band-Logo ist raus.
 - **Formulare:** öffnen das E-Mail-Programm mit fertiger Nachricht. Kein Server, keine Umgebungsvariablen.
-- **Gestaltung (Francisco, 28.12.):** tiefblauer Startbereich mit großem Band, die CRM-Demo ragt als Programmfenster hinein. Die ganz helle
-  Fassung ohne Blau gefiel ihm nicht. Das Band rollt sich einmal aus und steht dann, sonst bewegt sich nur, was man anklickt. Logo nie zerteilt.
+- **Gestaltung (Francisco, 28.12.):** tiefblauer Startbereich mit dem Zeichen in groß, die CRM-Demo ragt als Programmfenster hinein. Die ganz helle
+  Fassung ohne Blau gefiel ihm nicht. Es bewegt sich nur, was man anklickt.
 - **Alte Seiten** (Leistungen, Portfolio, FAQ, Über mich, kostenloses Beispiel) sind entfernt und werden weitergeleitet (`next.config.ts`).
   Bilder und Texte liegen noch in der Git-Historie von `main`.
 - Die Software gibt es noch nicht, die Seiten sagen das offen. Namen und Zahlen in den Demos sind erfunden.

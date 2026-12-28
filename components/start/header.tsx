@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
 import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
-import { Mark } from "@/components/start/mark";
+import { Logo } from "@/components/start/mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import { modules } from "@/lib/start";
@@ -21,8 +21,7 @@ export function StartHeader() {
     <header className="st-header">
       <div className="st-wrap st-header-in">
         <Link href="/" className="st-brand" aria-label={`${site.name}, zur Startseite`}>
-          <Mark />
-          <span>{site.name}</span>
+          <Logo />
         </Link>
         <nav aria-label="Hauptnavigation" className="st-nav">
           {nav.map((n) => (
@@ -43,9 +42,8 @@ export function StartHeader() {
       </div>
       <dialog ref={menu} className="st-menu" aria-label="Menü">
         <div className="st-header-in">
-          <Link href="/" className="st-brand" onClick={close}>
-            <Mark />
-            <span>{site.name}</span>
+          <Link href="/" className="st-brand" aria-label={`${site.name}, zur Startseite`} onClick={close}>
+            <Logo />
           </Link>
           <button type="button" className="st-menu-btn" aria-label="Menü schließen" onClick={close}>
             <XIcon size={26} weight="bold" aria-hidden />

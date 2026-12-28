@@ -7,7 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const svg = await readFile(join(process.cwd(), "public/brand/presenceo-mark.svg"), "base64");
+  const svg = await readFile(join(process.cwd(), "public/brand/presenceo-zeichen.svg"), "base64");
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 80px", background: "#f0f5fb", color: "#061a4a" }}>
@@ -19,7 +19,7 @@ export default async function OpenGraphImage() {
             <span>Aufträge.</span>
           </div>
         </div>
-        <img src={`data:image/svg+xml;base64,${svg}`} width={440} height={400} alt="" />
+        <img src={`data:image/svg+xml;base64,${svg}`} width={354} height={420} alt="" />
       </div>
     ),
     size,

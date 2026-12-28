@@ -1,6 +1,6 @@
 /*
  * PRESENCEO. Farben aus dem Logo: eisblaue Seite, weiße Flächen, Tiefblau am Anfang und am Ende jeder Startseite.
- * Die Form des Bandes (links schräg, rechts rund) gehört nur den Knöpfen und Auswahlfeldern.
+ * Knöpfe sind rund wie der Balken im Logo.
  */
 .st {
   --bg: #edf4fc;
@@ -12,6 +12,12 @@
   --act: #0153dd;
   --act-hover: #0043b8;
   --act-fg: #ffffff;
+  --logo-p1: #5ec5ff;
+  --logo-p2: #4bb8ff;
+  --logo-c1: #0063ff;
+  --logo-c2: #001fcb;
+  --logo-o1: #0058ea;
+  --logo-o2: #0009a6;
   --gut: clamp(1.25rem, 4.5vw, 4rem);
   --out: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--bg);
@@ -30,6 +36,12 @@
   --act: #7cc6ff;
   --act-hover: #ade0ff;
   --act-fg: #04123a;
+  --logo-p1: #a6e0ff;
+  --logo-p2: #7ccdff;
+  --logo-c1: #4a92ff;
+  --logo-c2: #1f5cf5;
+  --logo-o1: #2a74f5;
+  --logo-o2: #1140cf;
 }
 .st ::selection {
   background: #ade0ff;
@@ -118,6 +130,12 @@
   --act: #ade0ff;
   --act-hover: #ffffff;
   --act-fg: #002d9f;
+  --logo-p1: #a6e0ff;
+  --logo-p2: #7ccdff;
+  --logo-c1: #4a92ff;
+  --logo-c2: #1f5cf5;
+  --logo-o1: #2a74f5;
+  --logo-o2: #1140cf;
   background: #002d9f;
   color: #fff;
 }
@@ -127,29 +145,20 @@
 
 /* ---------------------------------------------------------------- Knopf */
 .st-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0 1.7rem 0 2.2rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--act);
   color: var(--act-fg);
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
-  isolation: isolate;
-}
-.st-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--act);
-  border-radius: 0 999px 999px 0;
-  clip-path: polygon(1.35rem 0, 100% 0, 100% 100%, 0 100%);
   transition: background-color 0.2s;
 }
-.st-btn:hover::before {
+.st-btn:hover {
   background: var(--act-hover);
 }
 .st-btn:disabled {
@@ -158,11 +167,8 @@
 }
 .st-btn-s {
   min-height: 2.75rem;
-  padding: 0 1.25rem 0 1.8rem;
+  padding: 0 1.3rem;
   font-size: 1rem;
-}
-.st-btn-s::before {
-  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
 }
 .st-btn-ico {
   display: inline-flex;
@@ -216,9 +222,9 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.st-brand svg {
-  width: 2.25rem;
-  height: auto;
+.st-logo {
+  width: auto;
+  height: 2.375rem;
 }
 .st-brand small {
   display: block;
@@ -355,25 +361,12 @@
   font-size: 1rem;
   color: var(--fg-2);
 }
-.st-band {
-  display: none; /* erst auf breiten Bildschirmen, sonst läuft es hinter den Text */
+.st-heromark {
+  display: none; /* erst auf breiten Bildschirmen */
   position: absolute;
   height: auto;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .st-draw {
-    stroke-dasharray: 1;
-    animation: st-draw 2.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
-  }
-}
-@keyframes st-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
+
 /* ---------------------------------------------------------------- Übersicht der Teile */
 .st-parts {
   display: grid;
@@ -1235,11 +1228,11 @@
   .st-stage {
     padding-bottom: 14rem;
   }
-  .st-band {
-    right: max(-7rem, -7vw);
+  .st-heromark {
     display: block;
-    top: clamp(1.5rem, 3vw, 3rem);
-    width: min(47vw, 45rem);
+    right: max(var(--gut), calc((100vw - 82rem) / 2 + var(--gut)));
+    bottom: 5.5rem; /* Fuß des Balkens verschwindet hinter dem Programmfenster */
+    width: min(28vw, 27rem);
   }
   .st-parts {
     grid-template-columns: 0.85fr 1.15fr;
@@ -1253,14 +1246,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
   }
-  .st-app {
-    grid-template-columns: 13rem 1fr;
-  }
-  .st-app-side {
-    display: grid;
-  }
   .st-crm-board {
-    grid-auto-columns: 1fr;
+    grid-auto-columns: minmax(0, 1fr);
     overflow: visible;
   }
   .st-crm-board section {
@@ -1293,5 +1280,13 @@
   }
   .st-footer p {
     grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1200px) {
+  .st-app {
+    grid-template-columns: 13rem 1fr;
+  }
+  .st-app-side {
+    display: grid;
   }
 }
