@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type DragEvent } from "react";
+import { useState, type DragEvent } from "react";
 import { flushSync } from "react-dom";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { BellRingingIcon } from "@phosphor-icons/react/dist/ssr/BellRinging";
@@ -32,7 +32,7 @@ const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR"
 
 export function CrmDemo() {
   const [leads, setLeads] = useState(start);
-  const board = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState(0); // nur am Handy: welche Spalte zu sehen ist
   const [over, setOver] = useState<number | null>(null);
   const won = leads.filter((l) => l.at === LAST).reduce((s, l) => s + l.value, 0);
   const open = leads.filter((l) => l.at < LAST).reduce((s, l) => s + l.value, 0);
@@ -46,10 +46,6 @@ export function CrmDemo() {
   };
   const move = (id: number, at: number) => {
     change(leads.map((l) => (l.id === id ? { ...l, at } : l)));
-    // Am Handy liegen die Spalten nebeneinander: zur Zielspalte mitlaufen
-    const b = board.current;
-    const col = b?.children[at] as HTMLElement | undefined;
-    if (b && col && b.scrollWidth > b.clientWidth) b.scrollTo({ left: col.offsetLeft - b.offsetLeft, behavior: reduced() ? "auto" : "smooth" });
   };
   const drop = (e: DragEvent, at: number) => {
     e.preventDefault();
@@ -80,13 +76,21 @@ export function CrmDemo() {
           Von vorn
         </button>
       </div>
-      <div ref={board} className="st-crm-board">
+      <div className="st-crm-tabs" role="group" aria-label="Stand der Anfragen">
+        {columns.map((c, i) => (
+          <button key={c} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}>
+            {c} <span>{leads.filter((l) => l.at === i).length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="st-crm-board">
         {columns.map((c, i) => {
           const mine = leads.filter((l) => l.at === i);
           return (
             <section
               key={c}
               aria-label={c}
+              data-tab={tab === i}
               data-over={over === i}
               data-won={i === LAST}
               onDragOver={(e) => {

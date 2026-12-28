@@ -44,12 +44,32 @@ export function Logo() {
   );
 }
 
-/** Großes Zeichen im Startbereich, steht still. */
+/** Startbild: das Zeichen mit zwei Karten, aus der Anfrage wird ein Auftrag. Steht still. */
 export function HeroMark() {
   const id = useId();
   return (
-    <svg viewBox="0 0 834 990" className="st-heromark" aria-hidden="true" focusable="false">
+    <svg viewBox="-120 0 1050 990" className="st-heromark" role="img" aria-label="Das presenceo-Logo mit zwei Karten: Aus der Anfrage „Badsanierung“ wird ein Auftrag über 8.400 €.">
       <Shapes id={id} />
+      <g className="st-card">
+        <rect x="-120" y="636" width="400" height="150" rx="26" />
+        <text x="-82" y="702" className="st-card-t">
+          Badsanierung
+        </text>
+        <text x="-82" y="750" className="st-card-s">
+          Anfrage über Google
+        </text>
+      </g>
+      <g className="st-card">
+        <rect x="530" y="270" width="400" height="150" rx="26" />
+        <text x="568" y="336" className="st-card-t">
+          Badsanierung
+        </text>
+        <text x="568" y="384" className="st-card-s">
+          Auftrag, 8.400 €
+        </text>
+        <circle cx="874" cy="345" r="24" />
+        <path d="m863 345 8 8 15-15" />
+      </g>
     </svg>
   );
 }

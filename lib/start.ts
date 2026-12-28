@@ -21,7 +21,7 @@ export const modules: Module[] = [
     when: "Kommt zuerst",
     title: "Ein CRM, das ans Nachfassen denkt",
     intro: "Du siehst alle Anfragen und Angebote auf einen Blick. Antwortet ein Kunde nicht, bekommst du eine Erinnerung.",
-    demoText: "Beispiel mit erfundenen Kunden. Zieh eine Karte weiter oder tipp auf den Pfeil.",
+    demoText: "Beispiel mit erfundenen Kunden. Tipp auf einen Pfeil, um die Anfrage weiterzuschieben.",
     features: [
       { title: "Anfragen erfassen", text: "Mit Name, Anliegen und Herkunft, zum Beispiel Website, Telefon oder Empfehlung." },
       { title: "Angebote verfolgen", text: "Wert, Stand und seit wann das Angebot offen ist." },

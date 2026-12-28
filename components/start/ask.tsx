@@ -52,7 +52,7 @@ export function StickyCta() {
       es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
       setShow(seen.size === 0 && window.scrollY > 200);
     });
-    document.querySelectorAll(".st-ask, .st-mhero, .st-footer").forEach((f) => io.observe(f));
+    document.querySelectorAll(".st-ask, .st-mhero, .st-hero, .st-footer").forEach((f) => io.observe(f));
     return () => io.disconnect();
   }, []);
   return (
