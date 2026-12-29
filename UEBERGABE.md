@@ -37,6 +37,7 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - Terminanfrage und Öffnungszeiten-Status gibt es nicht: Beides ist weder im Entwurf noch im Angebot, Öffnungszeiten sind nicht bekannt.
 - Widerrufsbutton nicht nötig: Auf der Seite gibt es nur Anfragen, niemand kann online einen Vertrag schließen. Preise stehen keine auf der Seite.
 - Lighthouse mobil lokal: Startseite 97, INSIGHTS und Kontakt 100, sonst überall 100. axe ohne Befunde in Hell und Dunkel.
+- Die Begrenzung des Formulars (fünf Anfragen in zehn Minuten) zählt je Server-Instanz. Bei echtem Missbrauch eine Regel in der Vercel-Firewall für `/api/anfrage` anlegen.
 - Live geht es nur über `main`. Eine Vorschau in Vercel nicht per „Promote“ live schalten, sie ist mit `noindex` gebaut.
 - Offene Pflichtangaben in eckigen Klammern in `lib/legal.ts` sperren den Produktions-Build (`scripts/check-offen.mjs`).
 
