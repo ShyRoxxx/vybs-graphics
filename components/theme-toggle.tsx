@@ -6,7 +6,7 @@ import { SunIcon } from "@phosphor-icons/react/dist/ssr/Sun";
 
 export type Theme = "dark" | "light";
 export const THEME_KEY = "theme";
-export const THEME_COLORS: Record<Theme, string> = { dark: "#070b12", light: "#e8edf7" };
+export const THEME_COLORS: Record<Theme, string> = { dark: "#04123a", light: "#edf4fc" };
 
 /* The inline script in app/layout.tsx sets data-theme before the first paint; this only reads and flips it. */
 function subscribe(cb: () => void) {
@@ -15,18 +15,26 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 const getTheme = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
-const getServerTheme = (): Theme => "dark";
+const getServerTheme = (): Theme => "light";
 
 export function setTheme(next: Theme) {
   const html = document.documentElement;
-  const reduce = html.classList.contains("reduce-motion");
-  if (!reduce) html.classList.add("theme-fade");
-  html.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[next]);
+  const apply = () => {
+    html.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[next]);
+  };
+  const done = () => html.classList.remove("theme-fade");
   try {
     localStorage.setItem(THEME_KEY, next);
   } catch {}
-  if (!reduce) window.setTimeout(() => html.classList.remove("theme-fade"), 400);
+
+  html.classList.add("theme-fade"); // schaltet Übergänge aus, damit alle Farben gleichzeitig wechseln
+  if (document.startViewTransition && !html.classList.contains("reduce-motion")) {
+    document.startViewTransition(apply).finished.then(done, done);
+  } else {
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(done));
+  }
 }
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -60,35 +68,5 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
         className="absolute transition-[transform,opacity] duration-500 ease-[var(--ease-out)] dark:-rotate-90 dark:scale-50 dark:opacity-0 light:rotate-0 light:scale-100 light:opacity-100"
       />
     </button>
-  );
-}
-
-/** Two-option switch for the mobile menu: "Dunkel" and "Hell". */
-export function ThemeSwitch({ className = "" }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
-  const options: { value: Theme; label: string; Icon: typeof SunIcon }[] = [
-    { value: "dark", label: "Dunkel", Icon: MoonIcon },
-    { value: "light", label: "Hell", Icon: SunIcon },
-  ];
-  return (
-    <div role="group" aria-label="Design" className={`inline-grid grid-cols-2 gap-1 rounded-full bg-[var(--fill-gray)] p-1 ${className}`}>
-      {options.map(({ value, label, Icon }) => {
-        const on = theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={on}
-            onClick={() => !on && setTheme(value)}
-            className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-[background-color,color,box-shadow] duration-300 ${
-              on ? "bg-[var(--glide)] text-text shadow-[var(--hairline-shadow)]" : "text-text-2 hover:text-text"
-            }`}
-          >
-            <Icon size={16} weight="bold" aria-hidden />
-            {label}
-          </button>
-        );
-      })}
-    </div>
   );
 }

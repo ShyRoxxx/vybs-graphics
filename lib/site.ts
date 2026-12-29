@@ -1,36 +1,22 @@
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 
 export const site = {
-  name: "Vybs Graphics",
-  legalName: "Phillip Franke Grafikdesign",
+  name: "PRESENCEO",
+  claim: "Digital Systems & Growth",
   owner: "Phillip Franke",
-  ownerFirstName: "Phillip",
-  tagline: "Grafikdesign für Unternehmen, Selbstständige und lokale Betriebe",
+  /** Rechtlicher Name laut Kundenstammdaten */
+  legalName: "Phillip Franke Grafikdesign",
+  street: "Hoher Kamp 40",
+  zip: "30855",
+  city: "Langenhagen",
+  /** Lage der Anschrift laut OpenStreetMap, für die strukturierten Daten */
+  geo: { lat: 52.46434, lng: 9.75003 },
   email: "phillip.creates@icloud.com",
   phone: "+49 176 60193983",
   phoneHref: "tel:+4917660193983",
-  address: { street: "Hoher Kamp 40", postalCode: "30855", city: "Langenhagen", country: "DE" },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hoher+Kamp+40%2C+30855+Langenhagen",
-  instagram: "https://www.instagram.com/vybs.graphics/",
-  instagramHandle: "@vybs.graphics",
-  /** Set NEXT_PUBLIC_SITE_URL in Vercel; the fallback is the domain connected to the project. */
+  /** Kommt aus NEXT_PUBLIC_SITE_URL, sonst die verbundene Adresse. */
   url: configuredUrl || "https://www.vybs-graphics.de",
-  serviceArea: "Langenhagen, Region Hannover und deutschlandweit digital",
-  replyTime: "Rückmeldung in der Regel innerhalb von zwei Werktagen",
-  replyTimeShort: "in der Regel innerhalb von zwei Werktagen",
-  year: new Date().getFullYear(),
 } as const;
 
-export const nav = [
-  { href: "/portfolio", label: "Arbeiten" },
-  { href: "/leistungen", label: "Leistungen & Preise" },
-  { href: "/ueber-mich", label: "Über mich" },
-  { href: "/faq", label: "Fragen" },
-  { href: "/kontakt", label: "Kontakt" },
-] as const;
-
-export const primaryCta = {
-  href: "/kostenloses-beispiel",
-  label: "Kostenloses Beispieldesign anfordern",
-  short: "Kostenloses Beispiel",
-} as const;
+/** Nur die Vorschau bleibt aus den Suchmaschinen draußen. */
+export const isPreview = process.env.VERCEL_ENV === "preview";

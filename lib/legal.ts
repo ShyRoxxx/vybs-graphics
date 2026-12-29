@@ -1,17 +1,18 @@
 /**
- * Rechtstexte. Quelle: CRM-Texte für diesen Kunden, wortgetreu übernommen.
- * Eingaben in eckigen Klammern sind offene Pflichtangaben und werden auf der Seite sichtbar markiert.
+ * Rechtstexte. Quelle: CRM-Texte für diesen Kunden vom 29.12.2026, wortgetreu übernommen.
+ * Abweichungen und Ergänzungen stehen in UEBERGABE.md unter „Rechtstexte“.
+ * Eingaben in eckigen Klammern sind offene Pflichtangaben: Sie werden markiert und sperren den Produktions-Build.
  */
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 
-export const legalUpdated = "12.10.2026";
+export const legalUpdated = "29.12.2026";
 
 export const imprint: LegalSection[] = [
   {
     heading: "Angaben gemäß § 5 DDG",
     paragraphs: [
-      "Phillip Franke Grafikdesign\nAuftritt als Vybs Graphics",
+      "Phillip Franke Grafikdesign\nAuftritt als PRESENCEO",
       "Hoher Kamp 40, 30855 Langenhagen",
     ],
   },
@@ -50,7 +51,7 @@ export const privacy: LegalSection[] = [
     heading: "1. Verantwortlicher",
     paragraphs: [
       "Verantwortlicher für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:",
-      "Phillip Franke Grafikdesign (Vybs Graphics), Hoher Kamp 40, 30855 Langenhagen. E-Mail: phillip.creates@icloud.com, Telefon: +49 176 60193983.",
+      "Phillip Franke Grafikdesign (PRESENCEO), Hoher Kamp 40, 30855 Langenhagen. E-Mail: phillip.creates@icloud.com, Telefon: +49 176 60193983.",
       "Ein Datenschutzbeauftragter ist nicht bestellt, da die gesetzlichen Voraussetzungen dafür (§ 38 BDSG) nicht vorliegen.",
     ],
   },
@@ -85,7 +86,8 @@ export const privacy: LegalSection[] = [
     heading: "6. Kontaktaufnahme",
     paragraphs: [
       "Wenn Sie uns über das Kontaktformular eine Anfrage senden, verarbeiten wir die Angaben aus dem Formular (z. B. Name, E-Mail-Adresse, Telefonnummer und Ihre Nachricht), um Ihre Anfrage zu bearbeiten und für Anschlussfragen. Pflichtangaben sind als solche gekennzeichnet; ohne sie können wir Ihre Anfrage nicht bearbeiten.",
-      "Das Kontaktformular übermittelt Ihre Eingaben nicht an einen Server. Beim Absenden wird stattdessen eine E-Mail mit Ihren Angaben in Ihrem eigenen E-Mail-Programm vorbereitet, die Sie selbst an uns senden. Ihre Daten erreichen uns damit ausschließlich per E-Mail; ein weiterer Dienstleister ist nicht eingebunden.",
+      "Die Formulareingaben werden uns per E-Mail zugestellt. Für den Versand setzen wir den E-Mail-Dienst Resend (Plus Five Five, Inc.), San Francisco (Kalifornien), USA als Auftragsverarbeiter ein (Art. 28 DSGVO). Die Übermittlung in die USA erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), soweit der Anbieter danach zertifiziert ist, und ergänzend auf Grundlage der Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).",
+      "Zum Schutz vor Missbrauch begrenzen wir, wie viele Anfragen in kurzer Zeit von einem Anschluss gesendet werden können. Dafür wird Ihre IP-Adresse beim Absenden für etwa zehn Minuten im Arbeitsspeicher des Servers gehalten und nicht dauerhaft gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse an einem funktionierenden Formular (Art. 6 Abs. 1 lit. f DSGVO).",
       "Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben einschließlich der daraus hervorgehenden personenbezogenen Daten zum Zweck der Bearbeitung Ihres Anliegens.",
       "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich ist; in allen übrigen Fällen unser berechtigtes Interesse an der effektiven Bearbeitung der an uns gerichteten Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Ihre Daten löschen wir, sobald Ihr Anliegen abschließend bearbeitet ist, es sei denn, gesetzliche Aufbewahrungsfristen (z. B. für Geschäftsbriefe nach Handels- und Steuerrecht bis zu sechs bzw. zehn Jahre) stehen dem entgegen. Wir geben diese Daten nicht ohne Ihre Einwilligung weiter.",
     ],
@@ -94,6 +96,7 @@ export const privacy: LegalSection[] = [
     heading: "7. Cookies und Speicherung auf Ihrem Endgerät",
     paragraphs: [
       "Diese Website setzt keine Cookies und speichert keine Informationen auf Ihrem Endgerät, die nicht für den Betrieb der Website technisch unbedingt erforderlich sind (§ 25 Abs. 2 Nr. 2 TDDDG). Ein Cookie-Banner ist deshalb nicht erforderlich.",
+      "Wenn Sie zwischen heller und dunkler Ansicht wechseln, merkt sich Ihr Browser diese Auswahl lokal auf Ihrem Gerät, damit sie beim nächsten Besuch wieder gilt. Sie wird nicht an uns übertragen und lässt sich über die Browsereinstellungen löschen.",
     ],
   },
   {

@@ -16,4 +16,12 @@ Jede Änderung, die live geht – auch eine kleine, auch auf kurzen Zuruf im Cha
 - Was in einer Sitzung zusammengehört, ist ein Eintrag. Interne Arbeit ohne sichtbare Wirkung (Aufräumen, Tests) mit `include_in_report: false`.
 - Danach in der Abschlussnachricht bestätigen: „Im Wartungsprotokoll eingetragen: …“. Klappt der Eintrag nicht, das ausdrücklich sagen.
 
-Aus diesen Einträgen entsteht der monatliche Wartungsbericht an den Kunden – als Entwurf, der vor dem Versand geprüft wird.
+Aus diesen Einträgen entsteht der Wartungsbericht, wenn der Kunde einen möchte – als Entwurf, der vor dem Versand geprüft wird.
+
+## Texte auf der Website
+
+- Gedankenstrich mit Leerzeichen: „ – “, nie „—“. Bis-Strich ohne Leerzeichen: „8–12 Uhr“, „Mo–Fr“.
+- Anführungszeichen „…“, Zahl und Einheit mit geschütztem Leerzeichen („120 €“, „19 %“), „z. B.“ mit Leerzeichen.
+- Aufzählungen: nur vor dem letzten Glied „und“ („Toilette, Urinal, Bidet und …“), nie zweimal „und“ in einem Satz.
+- Die Fachbegriffe und Preisbezeichnungen des Inhabers wortgleich übernehmen, nicht umformulieren.
+- Die Ansprache der Website beibehalten (Ich- oder Wir-Form, Besucher gesiezt) und den Namen des Betriebs immer gleich schreiben.
