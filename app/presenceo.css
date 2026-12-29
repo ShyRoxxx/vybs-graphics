@@ -1170,6 +1170,27 @@
 ::view-transition-new(root) {
   animation: none;
 }
+@keyframes st-theme-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes st-theme-in {
+  from {
+    opacity: 0;
+  }
+}
+html.theme-fade::view-transition-old(root) {
+  animation: 0.16s linear both st-theme-out;
+}
+html.theme-fade::view-transition-new(root) {
+  animation: 0.16s linear both st-theme-in;
+}
+html.theme-fade::view-transition-group(*),
+html.theme-fade::view-transition-old(*),
+html.theme-fade::view-transition-new(*) {
+  animation-duration: 0.16s;
+}
 
 /* ---------------------------------------------------------------- Demo FLOW */
 .st-flowdemo {

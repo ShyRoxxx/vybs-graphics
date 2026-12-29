@@ -30,12 +30,13 @@
     text-wrap: pretty;
   }
 }
-/* kurzes Überblenden beim Wechsel Hell/Dunkel (setzt der Schalter für rund 400 ms) */
+/*
+ * Wechsel Hell/Dunkel: Alle Farben springen sofort um, der Browser blendet nur das fertige Bild kurz über.
+ * Keine Übergänge auf `color`: Die Farbe wird vererbt, verschachtelte Texte würden sonst nacheinander nachziehen.
+ */
 html.theme-fade,
-html.theme-fade * {
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease,
-    fill 0.35s ease !important;
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: none !important;
 }

@@ -19,14 +19,22 @@ const getServerTheme = (): Theme => "light";
 
 export function setTheme(next: Theme) {
   const html = document.documentElement;
-  const reduce = html.classList.contains("reduce-motion");
-  if (!reduce) html.classList.add("theme-fade");
-  html.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[next]);
+  const apply = () => {
+    html.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[next]);
+  };
+  const done = () => html.classList.remove("theme-fade");
   try {
     localStorage.setItem(THEME_KEY, next);
   } catch {}
-  if (!reduce) window.setTimeout(() => html.classList.remove("theme-fade"), 400);
+
+  html.classList.add("theme-fade"); // schaltet Übergänge aus, damit alle Farben gleichzeitig wechseln
+  if (document.startViewTransition && !html.classList.contains("reduce-motion")) {
+    document.startViewTransition(apply).finished.then(done, done);
+  } else {
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(done));
+  }
 }
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
