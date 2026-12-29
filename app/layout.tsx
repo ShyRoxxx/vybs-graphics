@@ -5,18 +5,21 @@ import { Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import "./presenceo.css";
 import { StartHeader } from "@/components/start/header";
-import { site } from "@/lib/site";
+import { business, JsonLd } from "@/components/json-ld";
+import { isPreview, site } from "@/lib/site";
 import { modules } from "@/lib/start";
 
 const font = Funnel_Sans({ variable: "--st-font", subsets: ["latin"], weight: "variable", display: "swap" });
 
-/* Entwurf: vor dem Livegang noindex entfernen. */
+/** Einmal am Tag neu erzeugen, damit das Jahr in der Fußzeile stimmt. */
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "PRESENCEO: CRM für kleine Betriebe", template: "%s | PRESENCEO" },
-  description: "PRESENCEO wird ein CRM für kleine und mittlere Betriebe. Es sammelt Anfragen, erinnert an offene Angebote und zeigt, woher Aufträge kommen.",
-  robots: { index: false, follow: false },
-  openGraph: { siteName: "PRESENCEO", type: "website", locale: "de_DE" },
+  title: { default: "CRM für kleine Betriebe aus Langenhagen | PRESENCEO", template: "%s | PRESENCEO" },
+  description: "PRESENCEO wird ein CRM für kleine und mittlere Betriebe: Anfragen sammeln, Angebote nachfassen, sehen, woher Aufträge kommen. Jetzt früh dabei sein.",
+  robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
+  openGraph: { siteName: site.name, type: "website", locale: "de_DE" },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
 
@@ -38,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#inhalt" className="st-skip">
           Zum Inhalt springen
         </a>
+        <JsonLd data={business} />
         <StartHeader />
         <main id="inhalt">{children}</main>
         <footer className="st-footer">
@@ -59,8 +63,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/impressum">Impressum</Link>
               <Link href="/datenschutz">Datenschutz</Link>
             </nav>
+            <address>
+              {site.owner}, {site.street}, {site.zip} {site.city}
+              <span>
+                <a href={site.phoneHref}>{site.phone}</a> <a href={`mailto:${site.email}`}>{site.email}</a>
+              </span>
+            </address>
             <p>
-              © {site.year} {site.owner}. Website von{" "}
+              © {new Date().getFullYear()} {site.owner}. Alle Rechte vorbehalten. Website von{" "}
               <a href="https://www.bilbaoconsulting.com" target="_blank" rel="noopener">
                 Bilbao Consulting
               </a>

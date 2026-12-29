@@ -1,44 +1,128 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
-import { site } from "@/lib/site";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { callInstead, readInquiry, type InquiryErrors, type InquiryField } from "@/lib/inquiry";
 import { modules, type ModuleId } from "@/lib/start";
 
-const openMail = (subject: string, lines: string[]) => {
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-};
-const sentText = "Ihr E-Mail-Programm sollte sich geöffnet haben. Bitte schicken Sie die Nachricht dort noch ab.";
+type State = "idle" | "sending" | "sent";
 
-/** Kurze Anfrage mit einer Frage. Verschickt wird aus dem E-Mail-Programm des Besuchers. */
-export function Ask({ topic = "CRM" }: { topic?: ModuleId }) {
-  const id = useId();
-  const [text, setText] = useState("");
-  const [sent, setSent] = useState(false);
+/** Verschickt das Formular ohne Seitenwechsel. Ohne JavaScript sendet der Browser es ganz normal ab. */
+function useInquiry() {
+  const form = useRef<HTMLFormElement>(null);
+  const [state, setState] = useState<State>("idle");
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<InquiryErrors>({});
+  const opened = useRef(0);
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    openMail(`PRESENCEO ${topic}: früh dabei sein`, [
-      "Guten Tag Herr Franke,",
-      "",
-      `ich interessiere mich für ${topic === "CRM" ? "das CRM" : topic} und möchte Bescheid bekommen, sobald es losgeht.`,
-      ...(text.trim() ? ["", `Das stört mich im Moment am meisten: ${text.trim()}`] : []),
-      "",
-      "Mein Name:",
-      "Mein Betrieb:",
-    ]);
-    setSent(true);
+  useEffect(() => {
+    opened.current = Date.now();
+    form.current?.setAttribute("novalidate", ""); // eigene Hinweise statt der Blasen des Browsers
+  }, []);
+
+  const fail = (text: string, found: InquiryErrors = {}) => {
+    setState("idle");
+    setMessage(text);
+    setErrors(found);
+    const first = Array.from(form.current?.elements ?? []).find((el) => (el as HTMLInputElement).name in found);
+    (first as HTMLElement | undefined)?.focus();
   };
 
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (state === "sending") return;
+    const data = new FormData(event.currentTarget);
+    const found = readInquiry(data).errors;
+    if (Object.keys(found).length) return fail("Bitte prüfen Sie die markierten Angaben.", found);
+    data.set("dauer", String(Math.round((Date.now() - opened.current) / 1000)));
+    setState("sending");
+    setMessage("");
+    setErrors({});
+    try {
+      const res = await fetch("/api/anfrage", { method: "POST", body: data, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20_000) });
+      if (res.ok) return setState("sent");
+      const body: { message?: string; errors?: InquiryErrors } = await res.json().catch(() => ({}));
+      fail(body.message ?? `Ihre Nachricht konnte gerade nicht verschickt werden. ${callInstead}`, body.errors);
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "TimeoutError") return fail(`Es kam keine Antwort. Vielleicht ist Ihre Nachricht trotzdem angekommen. ${callInstead}`);
+      fail(`Keine Verbindung. Ihre Eingaben sind noch da, bitte versuchen Sie es gleich noch einmal. ${callInstead}`);
+    }
+  };
+
+  return { form, state, message, errors, submit };
+}
+
+/** Beschriftung, Feld und Hinweis gehören zusammen. */
+function Field({ name, label, error, children }: { name: InquiryField; label: ReactNode; error?: string; children: (p: { id: string; name: string; "aria-invalid"?: true; "aria-describedby"?: string }) => ReactNode }) {
+  const id = useId();
   return (
-    <form className="st-ask" onSubmit={submit}>
-      <label htmlFor={id}>Was stört Sie bei Ihren Anfragen am meisten?</label>
-      <div>
-        <input id={id} name="problem" value={text} onChange={(e) => setText(e.target.value)} placeholder="z. B. offene Angebote" autoComplete="off" />
-        <button type="submit" className="st-btn">
-          <span>Früh dabei sein</span>
+    <div className="st-field">
+      <label htmlFor={id}>{label}</label>
+      {children({ id, name, "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${id}-f` : undefined })}
+      {error && (
+        <p id={`${id}-f`} className="st-err">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Für Menschen unsichtbar. Wer es ausfüllt, ist fast immer ein Programm. */
+const Trap = () => (
+  <div className="st-sr" aria-hidden="true">
+    <label>
+      Bitte leer lassen
+      <input name="webseite" tabIndex={-1} autoComplete="off" />
+    </label>
+  </div>
+);
+
+const PrivacyNote = () => (
+  <>
+    Wie ich mit Ihren Angaben umgehe, steht in der <Link href="/datenschutz">Datenschutzerklärung</Link>.
+  </>
+);
+
+function Sent() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => box.current?.focus(), []);
+  return (
+    <div className="st-sent" ref={box} tabIndex={-1} role="status">
+      <b>Ihre Nachricht ist angekommen.</b>
+      <p>Danke. Ich lese sie und antworte Ihnen per E-Mail.</p>
+      <p>Ihr Phillip Franke</p>
+    </div>
+  );
+}
+
+/** Kurze Anfrage mit einer Frage. */
+export function Ask({ topic = "CRM", question, example }: { topic?: ModuleId; question: string; example: string }) {
+  const { form, state, message, errors, submit } = useInquiry();
+  if (state === "sent") return <Sent />;
+
+  return (
+    <form ref={form} className="st-ask" action="/api/anfrage" method="post" onSubmit={submit}>
+      <input type="hidden" name="art" value="kurz" />
+      <input type="hidden" name="thema" value={topic} />
+      <Trap />
+      <Field name="problem" label={question} error={errors.problem}>
+        {(p) => <input {...p} maxLength={500} placeholder={example} autoComplete="off" />}
+      </Field>
+      <div className="st-ask-row">
+        <Field name="email" label="Ihre E-Mail-Adresse" error={errors.email}>
+          {(p) => <input {...p} type="email" required maxLength={200} autoComplete="email" spellCheck={false} />}
+        </Field>
+        <button type="submit" className="st-btn" aria-disabled={state === "sending"}>
+          <span>{state === "sending" ? "Wird gesendet …" : "Früh dabei sein"}</span>
         </button>
       </div>
-      <p role="status">{sent ? sentText : "Öffnet Ihr E-Mail-Programm. Unverbindlich, Phillip Franke antwortet Ihnen persönlich."}</p>
+      <p role="alert" className="st-err">
+        {message}
+      </p>
+      <p>
+        Unverbindlich, ich antworte Ihnen persönlich. <PrivacyNote />
+      </p>
     </form>
   );
 }
@@ -66,57 +150,49 @@ export function StickyCta() {
 
 /** Ausführliche Anfrage auf /kontakt. */
 export function ContactForm() {
-  const [chosen, setChosen] = useState<ModuleId[]>(["CRM"]);
-  const [sent, setSent] = useState(false);
-
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const get = (k: string) => String(data.get(k) ?? "").trim();
-    openMail(`PRESENCEO: ${get("betrieb") || get("name")}`, [
-      "Guten Tag Herr Franke,",
-      "",
-      get("nachricht"),
-      "",
-      `Interesse an: ${chosen.join(", ") || "noch offen"}`,
-      "",
-      get("name"),
-      get("betrieb"),
-    ]);
-    setSent(true);
-  };
+  const { form, state, message, errors, submit } = useInquiry();
+  if (state === "sent") return <Sent />;
 
   return (
-    <form className="st-form" onSubmit={submit}>
+    <form ref={form} className="st-form" action="/api/anfrage" method="post" onSubmit={submit}>
+      <input type="hidden" name="art" value="kontakt" />
+      <Trap />
       <fieldset>
         <legend>Was interessiert Sie?</legend>
         <div className="st-pick">
           {modules.map(({ id }) => (
-            <button key={id} type="button" aria-pressed={chosen.includes(id)} onClick={() => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))}>
+            <label key={id}>
+              <input type="checkbox" name="thema" value={id} />
               {id}
-            </button>
+            </label>
           ))}
         </div>
       </fieldset>
       <div className="st-fields">
-        <p>
-          <label htmlFor="k-name">Name</label>
-          <input id="k-name" name="name" required autoComplete="name" />
-        </p>
-        <p>
-          <label htmlFor="k-betrieb">Betrieb</label>
-          <input id="k-betrieb" name="betrieb" autoComplete="organization" />
-        </p>
+        <Field name="name" label="Name" error={errors.name}>
+          {(p) => <input {...p} required maxLength={120} autoComplete="name" />}
+        </Field>
+        <Field name="betrieb" label="Betrieb (freiwillig)" error={errors.betrieb}>
+          {(p) => <input {...p} maxLength={160} autoComplete="organization" />}
+        </Field>
+        <Field name="email" label="E-Mail" error={errors.email}>
+          {(p) => <input {...p} type="email" required maxLength={200} autoComplete="email" spellCheck={false} />}
+        </Field>
+        <Field name="telefon" label="Telefon (freiwillig)" error={errors.telefon}>
+          {(p) => <input {...p} type="tel" maxLength={40} autoComplete="tel" />}
+        </Field>
       </div>
-      <p>
-        <label htmlFor="k-text">Nachricht</label>
-        <textarea id="k-text" name="nachricht" rows={5} required />
-      </p>
-      <button type="submit" className="st-btn">
-        <span>E-Mail vorbereiten</span>
+      <Field name="nachricht" label="Nachricht" error={errors.nachricht}>
+        {(p) => <textarea {...p} rows={5} required maxLength={4000} />}
+      </Field>
+      <button type="submit" className="st-btn" aria-disabled={state === "sending"}>
+        <span>{state === "sending" ? "Wird gesendet …" : "Nachricht senden"}</span>
       </button>
-      <p role="status" className="st-note">
-        {sent ? sentText : "Öffnet Ihr E-Mail-Programm mit der fertigen Nachricht."}
+      <p role="alert" className="st-err">
+        {message}
+      </p>
+      <p className="st-note">
+        Name, E-Mail und Nachricht brauche ich, um zu antworten. <PrivacyNote />
       </p>
     </form>
   );

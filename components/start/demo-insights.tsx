@@ -1,110 +1,123 @@
 "use client";
 
-import { useState } from "react";
-import { useCount } from "@/components/start/hooks";
-import { InView } from "@/components/start/in-view";
+import { useState, type CSSProperties } from "react";
+import { AppSide } from "@/components/start/app-side";
+import { glide, useCount } from "@/components/start/hooks";
 
+const months = ["Juli", "August", "September", "Oktober", "November", "Dezember"];
+/** Erfundenes Beispiel: Anfragen und Aufträge je Monat */
 const sources = [
-  { name: "Google", all: 40, won: 14 },
-  { name: "Website", all: 30, won: 9 },
-  { name: "Empfehlung", all: 18, won: 13 },
-  { name: "Instagram", all: 12, won: 2 },
-];
-const U = 4; // Höhe je Anfrage
-const GAP = 22;
-const X1 = 184;
-const X2 = 704;
-const allWon = sources.reduce((s, r) => s + r.won, 0);
+  { name: "Google", asked: [5, 6, 6, 7, 8, 8], won: [1, 2, 2, 3, 3, 3] },
+  { name: "Website", asked: [6, 5, 5, 5, 4, 5], won: [2, 1, 2, 1, 1, 2] },
+  { name: "Empfehlung", asked: [2, 3, 3, 3, 4, 3], won: [1, 2, 2, 3, 3, 2] },
+  { name: "Instagram", asked: [1, 1, 2, 2, 3, 3], won: [0, 0, 0, 1, 0, 1] },
+].map((s) => ({ ...s, all: total(s.asked), wins: total(s.won), rate: Math.round((total(s.won) / total(s.asked)) * 100) }));
 
-/** Fläche zwischen zwei senkrechten Kanten gleicher Höhe, weich geschwungen. */
-const ribbon = (y1: number, y2: number, h: number) =>
-  `M${X1} ${y1}C${X1 + 230} ${y1} ${X2 - 230} ${y2} ${X2} ${y2}V${y2 + h}C${X2 - 230} ${y2 + h} ${X1 + 230} ${y1 + h} ${X1} ${y1 + h}Z`;
+function total(n: number[]) {
+  return n.reduce((a, b) => a + b, 0);
+}
+const everyMonth = (key: "asked" | "won") => months.map((_, i) => total(sources.map((s) => s[key][i])));
+const allSources = { name: "Alle Quellen", asked: everyMonth("asked"), won: everyMonth("won") };
+const most = Math.max(...sources.map((s) => s.all));
 
-const layout = (() => {
-  let left = 0;
-  let won = 20;
-  let lost = 20 + allWon * U + 48;
-  return sources.map((s) => {
-    const y = left;
-    const w = s.won * U;
-    const l = (s.all - s.won) * U;
-    const r = { ...s, y, h: s.all * U, win: ribbon(y, won, w), lose: ribbon(y + w, lost, l) };
-    left += s.all * U + GAP;
-    won += w;
-    lost += l;
-    return r;
-  });
-})();
+const orders = [
+  { key: "all", label: "Anfragen", says: "Google bringt die meisten Anfragen, aber nur etwa jede dritte wird zum Auftrag." },
+  { key: "wins", label: "Aufträge", says: "Bei den Aufträgen liegt Google nur noch knapp vor den Empfehlungen: 14 zu 13." },
+  { key: "rate", label: "Quote", says: "Empfehlungen werden doppelt so oft zum Auftrag wie Anfragen über Google." },
+] as const;
 
 export function InsightsDemo() {
+  const [order, setOrder] = useState<(typeof orders)[number]>(orders[0]);
   const [pick, setPick] = useState<string | null>(null);
-  const cur = sources.find((s) => s.name === pick) ?? { name: "Alle Quellen", all: 100, won: allWon };
-  const all = useCount(cur.all);
-  const won = useCount(cur.won);
-  const rate = Math.round((cur.won / cur.all) * 100);
+  const cur = sources.find((s) => s.name === pick) ?? allSources;
+  const all = total(cur.asked);
+  const won = total(cur.won);
+  const rate = Math.round((won / all) * 100);
+  const allShown = useCount(all);
+  const wonShown = useCount(won);
   const rateShown = useCount(rate);
+  const high = Math.max(...cur.asked);
+  const rows = [...sources].sort((a, b) => b[order.key] - a[order.key]);
 
   return (
-    <div className="st-ins">
-      <div className="st-pick" role="group" aria-label="Quelle wählen">
-        <button type="button" aria-pressed={pick === null} onClick={() => setPick(null)}>
-          Alle
-        </button>
-        {sources.map((s) => (
-          <button key={s.name} type="button" aria-pressed={pick === s.name} onClick={() => setPick(s.name)}>
-            {s.name}
-          </button>
-        ))}
-      </div>
-      <InView className="st-ins-plot" amount={0.25}>
-        <svg viewBox="0 0 900 470" aria-hidden="true" data-pick={pick !== null}>
-          <defs>
-            <linearGradient id="ins-w" x1="0" x2="1">
-              <stop stopColor="#3b9bff" />
-              <stop offset="1" stopColor="#0153dd" />
-            </linearGradient>
-          </defs>
-          {layout.map((r) => (
-            <g key={r.name} data-on={pick === r.name} onClick={() => setPick(pick === r.name ? null : r.name)}>
-              <path className="st-ins-lose" d={r.lose} />
-              <path className="st-ins-win" d={r.win} fill="url(#ins-w)" />
-              <rect x={X1 - 12} y={r.y} width="12" height={r.h} />
-              <text x={X1 - 28} y={r.y + r.h / 2 + 6} textAnchor="end">
-                {r.name}
-              </text>
-            </g>
-          ))}
-          <rect x={X2} y="20" width="12" height={allWon * U} />
-          <rect x={X2} y={20 + allWon * U + 48} width="12" height={(100 - allWon) * U} opacity=".35" />
-          <text x={X2 + 28} y={20 + (allWon * U) / 2 + 6}>
-            Auftrag
-          </text>
-          <text x={X2 + 28} y={20 + allWon * U + 48 + ((100 - allWon) * U) / 2 + 6}>
-            kein Auftrag
-          </text>
-        </svg>
-        <p className="st-ins-key" aria-hidden="true">
-          <span>Auftrag</span>
-          <span>kein Auftrag</span>
+    <div className="st-app">
+      <AppSide active="Auswertung" />
+      <div className="st-crm">
+        <div className="st-crm-sum" aria-hidden="true">
+          <p>
+            <strong>{allShown}</strong> Anfragen
+          </p>
+          <p data-won="true">
+            <strong>{wonShown}</strong> Aufträge
+          </p>
+          <p>
+            <strong>{rateShown}&nbsp;%</strong> Abschlussquote
+          </p>
+        </div>
+        <p className="st-sr" aria-live="polite">
+          {cur.name}: {all} Anfragen, {won} Aufträge, das sind {rate} Prozent.
         </p>
-      </InView>
-      <dl aria-hidden="true">
-        <div>
-          <dt>Anfragen</dt>
-          <dd>{all}</dd>
+
+        <div className="st-ins">
+          <div>
+            <p id="sortierung" className="st-ins-by">
+              Sortiert nach
+            </p>
+            <div className="st-crm-tabs st-ins-order" role="group" aria-labelledby="sortierung">
+              {orders.map((o) => (
+                <button key={o.key} type="button" aria-pressed={o === order} onClick={() => glide(() => setOrder(o))}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            <ul className="st-ins-rows">
+              {rows.map((s) => (
+                <li key={s.name} style={{ viewTransitionName: `quelle-${s.name.toLowerCase()}` }}>
+                  <button type="button" aria-pressed={pick === s.name} onClick={() => setPick(pick === s.name ? null : s.name)}>
+                    <b>{s.name}</b>
+                    <strong>{s.rate}&nbsp;%</strong>
+                    <i aria-hidden="true" style={{ "--all": s.all / most, "--won": s.wins / s.all } as CSSProperties} />
+                    <span>
+                      {s.wins} von {s.all} wurden zum Auftrag
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="st-ins-says" role="status">
+              {order.says}
+            </p>
+          </div>
+
+          <figure className="st-ins-time">
+            <figcaption>
+              <b>{cur.name} im Verlauf</b>
+              <span className="st-ins-key" aria-hidden="true">
+                <span>Anfragen</span>
+                <span>davon Aufträge</span>
+              </span>
+            </figcaption>
+            <ol>
+              {months.map((m, i) => (
+                <li key={m}>
+                  <span className="st-sr">
+                    {m}: {cur.asked[i]} Anfragen, {cur.won[i]} Aufträge
+                  </span>
+                  <span className="st-ins-col" aria-hidden="true" style={{ "--all": cur.asked[i] / high, "--won": cur.won[i] / high } as CSSProperties}>
+                    <em>{cur.asked[i]}</em>
+                    <i />
+                    <i>
+                      <u />
+                    </i>
+                    {cur.won[i] > 0 && <em data-won="true">{cur.won[i]}</em>}
+                  </span>
+                  <small aria-hidden="true">{m.slice(0, 3)}</small>
+                </li>
+              ))}
+            </ol>
+          </figure>
         </div>
-        <div>
-          <dt>Aufträge</dt>
-          <dd>{won}</dd>
-        </div>
-        <div>
-          <dt>Werden zum Auftrag</dt>
-          <dd>{rateShown} %</dd>
-        </div>
-      </dl>
-      <p className="st-sr" aria-live="polite">
-        {cur.name}: {cur.all} Anfragen, {cur.won} Aufträge, das sind {rate} Prozent.
-      </p>
+      </div>
     </div>
   );
 }

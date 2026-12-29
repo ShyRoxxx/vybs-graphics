@@ -4,13 +4,13 @@ import { useId } from "react";
  * Logo „P“, rechnerisch an das gelieferte Bild angepasst (Kurven unter 1 px Abweichung bei 1080 px).
  * Dieselben Pfade liegen als fertige Dateien in public/brand/. Kommt Phillips Original als SVG, hier und dort tauschen.
  */
-const UPPER = "M286.5 419.5 384 308H664.5A158 158 0 0 1 822.5 466A158 163 0 0 1 690 626.9A107 107 0 0 0 661 419.5Z";
-const LOWER =
+export const UPPER = "M286.5 419.5 384 308H664.5A158 158 0 0 1 822.5 466A158 163 0 0 1 690 626.9A107 107 0 0 0 661 419.5Z";
+export const LOWER =
   "M661 419.5A105.5 105.5 0 0 1 661 630.5H568C475.300 630.5 374.500 690 268.500 808C264.800 666.200 363.700 518.5 500 518.5H641C674 518.5 703.500 494 703.500 464C703.500 440 684 419.5 661 419.5Z";
 const upperStops = ["#024bd4", "#0146cb", "#0152d9", "#0c67e9", "#2182f7", "#389cfc", "#53b1fc", "#6cc0fc", "#8ad0fc", "#a4dbfd", "#a6dcfd"];
 const lowerStops = ["#0134a1", "#0245c4", "#0254dc", "#0253df", "#0254e0", "#065fed", "#1378f9", "#2f99fd", "#58b7fc", "#86cffd", "#aaddfd"];
 
-function MarkGradients({ id }: { id: string }) {
+export function MarkGradients({ id }: { id: string }) {
   return (
     <>
       <linearGradient id={`${id}-u`} gradientUnits="userSpaceOnUse" x1="300" y1="364" x2="822" y2="500">
@@ -36,7 +36,7 @@ function MarkGradients({ id }: { id: string }) {
   );
 }
 
-function MarkPaths({ id }: { id: string }) {
+export function MarkPaths({ id }: { id: string }) {
   return (
     <>
       <path d={UPPER} fill={`url(#${id}-u)`} />

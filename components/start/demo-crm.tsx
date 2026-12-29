@@ -1,16 +1,11 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
-import { flushSync } from "react-dom";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { BellRingingIcon } from "@phosphor-icons/react/dist/ssr/BellRinging";
-import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
-import { ChartBarIcon } from "@phosphor-icons/react/dist/ssr/ChartBar";
-import { ChecksIcon } from "@phosphor-icons/react/dist/ssr/Checks";
-import { TrayIcon } from "@phosphor-icons/react/dist/ssr/Tray";
-import { UsersIcon } from "@phosphor-icons/react/dist/ssr/Users";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
-import { reduced, useCount } from "@/components/start/hooks";
+import { AppSide } from "@/components/start/app-side";
+import { glide, useCount } from "@/components/start/hooks";
 
 const columns = ["Neu", "Kontakt", "Angebot", "Auftrag"] as const;
 const LAST = columns.length - 1;
@@ -20,13 +15,6 @@ const start = [
   { id: 3, job: "Heizung warten", who: "Café am Markt", value: 640, at: 1 },
   { id: 4, job: "Badsanierung", who: "Jana Beispiel", value: 8400, at: 2, waits: "5 Tage offen" },
   { id: 5, job: "Dachfenster", who: "Herr Muster", value: 2900, at: 3 },
-];
-const side = [
-  { label: "Anfragen", Icon: TrayIcon, on: true },
-  { label: "Kunden", Icon: UsersIcon, on: false },
-  { label: "Angebote", Icon: BriefcaseIcon, on: false },
-  { label: "Aufgaben", Icon: ChecksIcon, on: false },
-  { label: "Auswertung", Icon: ChartBarIcon, on: false },
 ];
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
@@ -39,11 +27,7 @@ export function CrmDemo() {
   const wonShown = useCount(won);
   const openShown = useCount(open);
 
-  // Die Karten gleiten per View Transition in die neue Spalte; ohne Unterstützung springen sie einfach um.
-  const change = (next: typeof start) => {
-    if (!document.startViewTransition || reduced()) return setLeads(next);
-    document.startViewTransition(() => flushSync(() => setLeads(next)));
-  };
+  const change = (next: typeof start) => glide(() => setLeads(next));
   const move = (id: number, at: number) => {
     change(leads.map((l) => (l.id === id ? { ...l, at } : l)));
   };
@@ -56,14 +40,7 @@ export function CrmDemo() {
 
   return (
     <div className="st-app">
-      <div className="st-app-side" aria-hidden="true">
-        <b>PRESENCEO</b>
-        {side.map(({ label, Icon, on }) => (
-          <span key={label} data-on={on}>
-            <Icon size={18} weight="bold" /> {label}
-          </span>
-        ))}
-      </div>
+      <AppSide active="Anfragen" />
       <div className="st-crm">
       <div className="st-crm-sum">
         <p>

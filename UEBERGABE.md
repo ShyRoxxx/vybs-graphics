@@ -1,8 +1,6 @@
 # Übergabe: Website PRESENCEO (früher Vybs Graphics)
 
-Live auf `main` ist noch die alte Seite von Vybs Graphics. Der Entwurf für PRESENCEO liegt nur auf dem Arbeitszweig.
-
-## Entwurf PRESENCEO (Stand 28.12.2026)
+## Aufbau (Stand 29.12.2026)
 
 Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere Betriebe mit CRM, FLOW, INSIGHTS und LOCAL.
 
@@ -13,7 +11,8 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - **Schrift:** Funnel Sans. Funnel Display ist wieder raus, weil das „b“ dort wie ein Darstellungsfehler aussieht.
 - **Logo (Francisco, 29.12.):** Phillips Band-„P“ in Blau, Schriftzug in Syne (als Pfad). Dateien in `public/brand/`, im Code
   `components/start/mark.tsx`. Der Versuch mit Balken und Kreis ist verworfen (Commit 882d1cd).
-- **Formulare:** öffnen das E-Mail-Programm mit fertiger Nachricht. Kein Server, keine Umgebungsvariablen.
+- **Formulare:** gehen an `app/api/anfrage` und von dort über Resend an `FORM_TO`, Antworten gehen an den Besucher. Prüfung in `lib/inquiry.ts` (Browser und Server).
+  Ohne JavaScript führt der Weg auf `/anfrage/gesendet` oder `/anfrage/fehler`. Umgebungsvariablen: `FORM_TO`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`.
 - **Ansprache:** Besucher werden gesiezt (Francisco, 29.12.), auch in Formularen, E-Mail-Vorlagen und Demos.
 - **Gestaltung (Francisco, 29.12.):** Grundlage ist die Fassung d0d70ad, nur ruhiger. Raus sind das Band durch den Ablauf, „Vier Bausteine, ein
   System“ und „Nimm, was du brauchst“. Reihenfolge: Startbild mit Band (ohne Karten und Text darin), CRM als Programmfenster, fünf Schritte zum Durchklicken,
@@ -22,17 +21,35 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
   Bilder und Texte liegen noch in der Git-Historie von `main`.
 - Die Software gibt es noch nicht, die Seiten sagen das offen. Namen und Zahlen in den Demos sind erfunden.
 
-**Vor dem Livegang:** `noindex` in `app/layout.tsx` entfernen, Domain und `lib/site.ts`, strukturierte Daten, Impressum und Datenschutz umstellen
-(dort steht noch „Vybs Graphics“), Texte, Logo und Preise von Phillip bestätigen lassen.
+## Abweichungen vom Entwurf und warum
+
+- **Kurzformular:** zusätzliches Feld für die E-Mail-Adresse. Bisher kam sie über das E-Mail-Programm mit, ohne sie kann Phillip nicht antworten.
+- **Kontaktformular:** E-Mail (Pflicht) und Telefon (freiwillig) ergänzt, „CRM“ ist nicht mehr vorausgewählt.
+- **Texte in Ich-Form**, weil Phillip allein arbeitet („Ich richte es ein“ statt „Phillip Franke richtet es ein“). Die Rechtstexte bleiben in der CRM-Fassung.
+- **Baustein-Seiten:** je sechs Fragen mit Antworten ergänzt, damit Google und Besucher genug Text finden.
+- **Rechner:** als Richtwert gekennzeichnet, Link „Mit diesen Zahlen anfragen“ füllt das Formular vor.
+- **Fußzeile:** Anschrift, Telefon, E-Mail und „Alle Rechte vorbehalten“.
+- **INSIGHTS und Über:** auf Wunsch geändert, siehe `docs/UMSETZUNG.md`.
+- **Startseite:** Die Hauptüberschrift für Google ist die Zeile „PRESENCEO wird ein CRM …“. Sichtbar ist alles gleich.
+
+## Geprüft (29.12.2026)
+
+- Terminanfrage und Öffnungszeiten-Status gibt es nicht: Beides ist weder im Entwurf noch im Angebot, Öffnungszeiten sind nicht bekannt.
+- Widerrufsbutton nicht nötig: Auf der Seite gibt es nur Anfragen, niemand kann online einen Vertrag schließen. Preise stehen keine auf der Seite.
+- Lighthouse mobil lokal: Startseite 97, INSIGHTS und Kontakt 100, sonst überall 100. axe ohne Befunde in Hell und Dunkel.
+- Live geht es nur über `main`. Eine Vorschau in Vercel nicht per „Promote“ live schalten, sie ist mit `noindex` gebaut.
+- Offene Pflichtangaben in eckigen Klammern in `lib/legal.ts` sperren den Produktions-Build (`scripts/check-offen.mjs`).
 
 ## Rechtstexte
 
-- Impressum und Datenschutzerklärung stehen in `lib/legal.ts`, Grundlage sind die CRM-Texte (Stand 12.10.2026).
-- Handelsregister, Umsatzsteuer-Identifikationsnummer und Datenschutzbeauftragten gibt es nicht, deshalb stehen sie nicht im Text.
-- Abschnitt 6 der Datenschutzerklärung beschreibt den Formularweg über das E-Mail-Programm. Kommt ein echter Versand dazu, dort anpassen.
+- Impressum und Datenschutzerklärung stehen in `lib/legal.ts`, Grundlage sind die CRM-Texte vom 29.12.2026.
+- Handelsregister, Umsatzsteuer-Identifikationsnummer und Datenschutzbeauftragten gibt es nicht (Francisco, 12.10.2026), deshalb stehen sie nicht im Text.
+- **Abweichung:** Als Anbieter steht „Phillip Franke Grafikdesign, Auftritt als PRESENCEO“. Im CRM-Text stand im Impressum „Vybs Graphics“ und in der Datenschutzerklärung „Presenceo“.
+  Beides sind Auftrittsnamen, ein Einzelunternehmen muss mit dem Namen des Inhabers auftreten. Rechtlicher Name laut Kundenstamm.
+- **Ergänzungen, von Francisco zu prüfen:** Ziffer 6 (IP-Adresse wird für etwa zehn Minuten zur Begrenzung gehalten) und Ziffer 7 (Wahl Hell/Dunkel wird im Browser gespeichert).
 
 ## Betrieb
 
-- Vercel-Projekt `vybs-graphics`, `main` geht automatisch live. Vorschauen sind durch den Vercel-Login geschützt.
+- Vercel-Projekt `vybs-graphics`, `main` geht automatisch live. Vorschauen sind ohne Login erreichbar und auf `noindex`.
 - Domain `vybs-graphics.de` bei INWX, leitet auf www um.
 - Next.js 16, React 19, TypeScript, Tailwind v4.

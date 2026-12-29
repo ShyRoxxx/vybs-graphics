@@ -61,7 +61,7 @@ export function LocalDemo() {
           </div>
           <div className="st-loc-row" data-on={has("zeiten")}>
             <p>
-              <ClockIcon size={18} weight="bold" /> Geöffnet, schließt um 17 Uhr
+              <ClockIcon size={18} weight="bold" /> Geöffnet, schließt um 17 Uhr
             </p>
           </div>
           <div className="st-loc-row" data-on={has("telefon")}>

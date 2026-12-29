@@ -72,7 +72,7 @@ function OfferVisual() {
         <dt>Zuständig</dt>
         <dd>Tom aus dem Büro</dd>
         <dt>Angebot</dt>
-        <dd>8.400 €</dd>
+        <dd>8.400 €</dd>
       </dl>
     </div>
   );

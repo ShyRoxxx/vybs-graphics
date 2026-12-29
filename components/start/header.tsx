@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ListIcon } from "@phosphor-icons/react/dist/ssr/List";
@@ -15,9 +15,15 @@ const nav = [...modules.map((m) => ({ href: `/bausteine/${m.slug}`, label: m.id 
 export function StartHeader() {
   const path = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const close = () => menu.current?.close();
+  const show = () => {
+    menu.current?.showModal();
+    setOpen(true);
+  };
 
   return (
+    <>
     <header className="st-header">
       <div className="st-wrap st-header-in">
         <Link href="/" className="st-brand" aria-label={`${site.name}, zur Startseite`}>
@@ -35,12 +41,14 @@ export function StartHeader() {
           <Link href="/kontakt" className="st-btn st-btn-s">
             <span>Früh dabei sein</span>
           </Link>
-          <button type="button" className="st-menu-btn" aria-label="Menü öffnen" onClick={() => menu.current?.showModal()}>
+          <button type="button" className="st-menu-btn" aria-label="Menü öffnen" aria-expanded={open} aria-controls="menue" onClick={show}>
             <ListIcon size={26} weight="bold" aria-hidden />
           </button>
         </div>
       </div>
-      <dialog ref={menu} className="st-menu" aria-label="Menü">
+    </header>
+    {/* liegt neben der Kopfzeile, damit keine ihrer Eigenschaften die Fläche einsperrt */}
+      <dialog ref={menu} id="menue" className="st-menu" aria-label="Menü" onClose={() => setOpen(false)}>
         <div className="st-header-in">
           <Link href="/" className="st-brand" aria-label={`${site.name}, zur Startseite`} onClick={close}>
             <Logo />
@@ -60,7 +68,10 @@ export function StartHeader() {
         <Link href="/kontakt" className="st-btn" onClick={close}>
           <span>Früh dabei sein</span>
         </Link>
+        <p className="st-direct">
+          <a href={site.phoneHref}>{site.phone}</a>
+        </p>
       </dialog>
-    </header>
+    </>
   );
 }

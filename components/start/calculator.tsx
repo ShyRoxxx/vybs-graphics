@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import { useCount } from "@/components/start/hooks";
 
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -53,6 +53,15 @@ export function Calculator() {
   const lost = Math.min(lostRaw, total);
   const sum = Math.round((lost * rate * value) / 10);
   const shown = useCount(sum);
+  // übernimmt das Ergebnis in das Formular am Ende der Seite
+  const filled = useRef("");
+  const fill = () => {
+    const field = document.querySelector<HTMLInputElement>('#anfrage input[name="problem"]');
+    // eigener Text des Besuchers bleibt stehen
+    if (!field || (field.value && field.value !== filled.current)) return;
+    filled.current = `${lost} von ${total} Anfragen im Monat bleiben liegen, etwa ${euro.format(sum)}`;
+    field.value = filled.current;
+  };
 
   return (
     <div className="st-calc">
@@ -84,8 +93,13 @@ export function Calculator() {
           <span>{lost === 0 ? "Bei Ihnen bleibt nichts liegen." : "Umsatz im Monat, der möglicherweise liegen bleibt"}</span>
         </p>
         <small>
-          {lost} {lost === 1 ? "Anfrage" : "Anfragen"}, davon {rate} von 10 als Auftrag zu je {euro.format(value)}
+          {lost} {lost === 1 ? "Anfrage" : "Anfragen"}, davon {rate} von 10 als Auftrag zu je {euro.format(value)}. Ein Richtwert aus Ihren Angaben.
         </small>
+        {lost > 0 && (
+          <a href="#anfrage" className="st-calc-ask" onClick={fill}>
+            Mit diesen Zahlen anfragen
+          </a>
+        )}
       </div>
     </div>
   );
