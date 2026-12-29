@@ -50,7 +50,7 @@ export function LocalDemo() {
           </span>
         </div>
         <div className="st-loc-card">
-          <b>Dein Betrieb</b>
+          <b>Ihr Betrieb</b>
           <span className="st-stars">
             {[0, 1, 2, 3, 4].map((i) => (
               <StarIcon key={i} size={16} weight="fill" />
@@ -86,7 +86,7 @@ export function LocalDemo() {
           <div className="st-loc-row" data-on={has("antwort")}>
             <p className="st-loc-reply">
               „Schnell und sauber gearbeitet.“
-              <span>Antwort: Danke dir, das freut uns!</span>
+              <span>Antwort: Vielen Dank, das freut uns!</span>
             </p>
           </div>
         </div>

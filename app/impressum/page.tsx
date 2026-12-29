@@ -4,7 +4,7 @@ import { imprint } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Anbieterkennzeichnung von Phillip Franke Grafikdesign , Langenhagen.",
+  description: "Anbieterkennzeichnung von Phillip Franke Grafikdesign, Langenhagen.",
   alternates: { canonical: "/impressum" },
 };
 

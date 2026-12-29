@@ -13,7 +13,7 @@ export default function HomePage() {
       <section className="st-wrap st-hero">
         <div>
           <h1>Aus Anfragen werden Aufträge.</h1>
-          <p className="st-lead">PRESENCEO wird ein CRM für kleine und mittlere Betriebe. Es sammelt deine Anfragen, erinnert dich an offene Angebote und zeigt, woher deine Aufträge kommen.</p>
+          <p className="st-lead">PRESENCEO wird ein CRM für kleine und mittlere Betriebe. Es sammelt Ihre Anfragen, erinnert Sie an offene Angebote und zeigt, woher Ihre Aufträge kommen.</p>
           <p className="st-actions">
             <a href="#anfrage" className="st-btn">
               <span>Früh dabei sein</span>
@@ -27,7 +27,7 @@ export default function HomePage() {
       <section className="st-wrap" aria-labelledby="demo-t">
         <div className="st-head">
           <h2 id="demo-t">So soll das CRM aussehen</h2>
-          <p>Beispiel mit erfundenen Kunden. Tipp auf einen Pfeil, um die Anfrage weiterzuschieben.</p>
+          <p>Beispiel mit erfundenen Kunden. Mit den Pfeilen schieben Sie eine Anfrage weiter.</p>
         </div>
         <CrmDemo />
       </section>
@@ -52,8 +52,8 @@ export default function HomePage() {
 
       <section className="st-wrap st-section" aria-labelledby="rechner-t">
         <div className="st-head">
-          <h2 id="rechner-t">Was kosten dich liegen gebliebene Anfragen?</h2>
-          <p>Rechne es mit deinen eigenen Zahlen aus.</p>
+          <h2 id="rechner-t">Was kosten Sie liegen gebliebene Anfragen?</h2>
+          <p>Rechnen Sie es mit Ihren eigenen Zahlen aus.</p>
         </div>
         <Calculator />
       </section>

@@ -10,7 +10,7 @@ const actions = [
   { id: "danke", label: "Bestätigung schicken", done: "Jana hat eine E-Mail bekommen." },
   { id: "team", label: "An Mitarbeiter geben", done: "Tom hat eine neue Aufgabe." },
   { id: "erinnern", label: "Nach 3 Tagen erinnern", done: "Erinnerung für Tom steht." },
-  { id: "chef", label: "Dich informieren", done: "Du hast eine kurze Nachricht bekommen." },
+  { id: "chef", label: "Chef informieren", done: "Der Chef hat eine kurze Nachricht bekommen." },
 ] as const;
 
 export function FlowDemo() {
@@ -92,7 +92,7 @@ export function FlowDemo() {
         </ol>
         <p role="status">
           {chosen.length === 0
-            ? "Wähl links mindestens einen Schritt aus."
+            ? "Bitte wählen Sie mindestens einen Schritt aus."
             : step >= chosen.length
               ? `Fertig. ${chosen.length} ${chosen.length === 1 ? "Schritt" : "Schritte"} automatisch erledigt.`
               : ""}

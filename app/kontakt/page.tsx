@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: "Schreib Phillip Franke, was dein CRM können muss, oder ruf direkt an.",
+  description: "Schreiben Sie Phillip Franke, was Ihr CRM können muss, oder rufen Sie direkt an.",
   alternates: { canonical: "/kontakt" },
 };
 
@@ -13,7 +13,7 @@ export default function ContactPage() {
     <section className="st-wrap st-contact">
       <div>
         <h1>Früh dabei sein</h1>
-        <p className="st-lead">Schreib kurz, wie du heute mit Anfragen arbeitest und was dabei nicht gut läuft. Phillip meldet sich persönlich bei dir.</p>
+        <p className="st-lead">Schreiben Sie kurz, wie Sie heute mit Anfragen arbeiten und was dabei nicht gut läuft. Phillip Franke meldet sich persönlich bei Ihnen.</p>
         <p className="st-direct">
           <a href={site.phoneHref}>{site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>

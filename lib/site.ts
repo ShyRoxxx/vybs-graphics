@@ -4,7 +4,6 @@ export const site = {
   name: "PRESENCEO",
   claim: "Digital Systems & Growth",
   owner: "Phillip Franke",
-  ownerFirstName: "Phillip",
   email: "phillip.creates@icloud.com",
   phone: "+49 176 60193983",
   phoneHref: "tel:+4917660193983",

@@ -14,6 +14,7 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - **Logo (28.12., Auswahl von Francisco und Phillip):** Balken und Kreis ergeben ein „p“, Schriftzug klein in Urbanist. Nach dem gelieferten Bild als
   sauberer Vektor gezeichnet. Dateien in `public/brand/`, im Code `components/start/mark.tsx`. Das frühere Band-Logo ist raus.
 - **Formulare:** öffnen das E-Mail-Programm mit fertiger Nachricht. Kein Server, keine Umgebungsvariablen.
+- **Ansprache:** Besucher werden gesiezt (Francisco, 29.12.), auch in Formularen, E-Mail-Vorlagen und Demos.
 - **Gestaltung (Francisco, 28.12.):** Startbereich wie in der ersten Fassung: heller Hintergrund, große Überschrift, rechts das Zeichen mit zwei
   Karten. Darunter die CRM-Demo als Programmfenster, am Handy mit Reitern statt Spalten. Tiefblau nur im Abschluss. Keine langen Scroll-Strecken,
   es bewegt sich nur, was man anklickt.

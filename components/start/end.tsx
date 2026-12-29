@@ -10,8 +10,8 @@ export function End({ topic, children }: { topic?: ModuleId; children: ReactNode
     <section id="anfrage" className="st-end st-blue" aria-labelledby="anfrage-t">
       <div className="st-wrap">
         <div>
-          <h2 id="anfrage-t">Sag Phillip, was du brauchst</h2>
-          <p>PRESENCEO ist noch in Planung. Was du jetzt schreibst, fließt mit ein.</p>
+          <h2 id="anfrage-t">Was muss Ihr CRM können?</h2>
+          <p>PRESENCEO ist noch in Planung. Was Sie jetzt schreiben, fließt mit ein.</p>
           <Ask topic={topic} />
           <p className="st-direct">
             <a href={site.phoneHref}>{site.phone}</a>

@@ -51,7 +51,7 @@ export function Calculator() {
           <span className="st-sr" aria-live="polite">
             {euro.format(sum)}
           </span>
-          <span>Umsatz im Monat, der dir möglicherweise entgeht</span>
+          <span>Umsatz im Monat, der Ihnen möglicherweise entgeht</span>
         </p>
         <small>
           {lost} Anfragen, davon {rate} von 10 als Auftrag zu je {euro.format(value)}

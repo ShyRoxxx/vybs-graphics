@@ -7,7 +7,7 @@ import { modules, type ModuleId } from "@/lib/start";
 const openMail = (subject: string, lines: string[]) => {
   window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 };
-const sentText = "Dein E-Mail-Programm sollte sich geöffnet haben. Schick die Nachricht dort noch ab.";
+const sentText = "Ihr E-Mail-Programm sollte sich geöffnet haben. Bitte schicken Sie die Nachricht dort noch ab.";
 
 /** Kurze Anfrage mit einer Frage. Verschickt wird aus dem E-Mail-Programm des Besuchers. */
 export function Ask({ topic = "CRM" }: { topic?: ModuleId }) {
@@ -18,7 +18,7 @@ export function Ask({ topic = "CRM" }: { topic?: ModuleId }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     openMail(`PRESENCEO ${topic}: früh dabei sein`, [
-      `Hallo ${site.ownerFirstName},`,
+      "Guten Tag Herr Franke,",
       "",
       `ich interessiere mich für ${topic === "CRM" ? "das CRM" : topic} und möchte Bescheid bekommen, sobald es losgeht.`,
       ...(text.trim() ? ["", `Das stört mich im Moment am meisten: ${text.trim()}`] : []),
@@ -31,14 +31,14 @@ export function Ask({ topic = "CRM" }: { topic?: ModuleId }) {
 
   return (
     <form className="st-ask" onSubmit={submit}>
-      <label htmlFor={id}>Was stört dich bei deinen Anfragen am meisten?</label>
+      <label htmlFor={id}>Was stört Sie bei Ihren Anfragen am meisten?</label>
       <div>
         <input id={id} name="problem" value={text} onChange={(e) => setText(e.target.value)} placeholder="z. B. offene Angebote" autoComplete="off" />
         <button type="submit" className="st-btn">
           <span>Früh dabei sein</span>
         </button>
       </div>
-      <p role="status">{sent ? sentText : "Öffnet dein E-Mail-Programm. Unverbindlich, Phillip antwortet dir persönlich."}</p>
+      <p role="status">{sent ? sentText : "Öffnet Ihr E-Mail-Programm. Unverbindlich, Phillip Franke antwortet Ihnen persönlich."}</p>
     </form>
   );
 }
@@ -74,7 +74,7 @@ export function ContactForm() {
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     openMail(`PRESENCEO: ${get("betrieb") || get("name")}`, [
-      `Hallo ${site.ownerFirstName},`,
+      "Guten Tag Herr Franke,",
       "",
       get("nachricht"),
       "",
@@ -89,7 +89,7 @@ export function ContactForm() {
   return (
     <form className="st-form" onSubmit={submit}>
       <fieldset>
-        <legend>Was interessiert dich?</legend>
+        <legend>Was interessiert Sie?</legend>
         <div className="st-pick">
           {modules.map(({ id }) => (
             <button key={id} type="button" aria-pressed={chosen.includes(id)} onClick={() => setChosen((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]))}>
@@ -116,7 +116,7 @@ export function ContactForm() {
         <span>E-Mail vorbereiten</span>
       </button>
       <p role="status" className="st-note">
-        {sent ? sentText : "Öffnet dein E-Mail-Programm mit der fertigen Nachricht."}
+        {sent ? sentText : "Öffnet Ihr E-Mail-Programm mit der fertigen Nachricht."}
       </p>
     </form>
   );
