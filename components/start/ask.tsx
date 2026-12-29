@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { Mark } from "@/components/start/mark";
 import { callInstead, readInquiry, type InquiryErrors, type InquiryField } from "@/lib/inquiry";
 import { modules, type ModuleId } from "@/lib/start";
 
@@ -148,52 +149,89 @@ export function StickyCta() {
   );
 }
 
-/** Ausführliche Anfrage auf /kontakt. */
+/** Umschlag, der sich nach dem Absenden schließt. */
+function SentLetter() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.focus({ preventScroll: true });
+    box.current?.scrollIntoView({ block: "nearest" });
+  }, []);
+  return (
+    <div className="st-posted" ref={box} tabIndex={-1} role="status">
+      <svg viewBox="0 0 320 250" aria-hidden="true" focusable="false">
+        <path className="st-posted-back" d="M10 100H310V240H10Z" />
+        <g className="st-posted-paper">
+          <rect x="28" y="106" width="264" height="126" rx="4" />
+          <path d="M48 130H168M48 150H272M48 170H240" />
+        </g>
+        <path className="st-posted-front" d="M10 100 160 186 310 100V232a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8Z" />
+        <path className="st-posted-flap" d="M10 100H310L166 184a12 12 0 0 1-12 0Z" />
+      </svg>
+      <b>Ihre Nachricht ist angekommen.</b>
+      <p>Danke. Ich lese sie und antworte Ihnen per E-Mail.</p>
+      <p>Ihr Phillip Franke</p>
+    </div>
+  );
+}
+
+/** Ausführliche Anfrage auf /kontakt, gestaltet als Brief in einem Umschlag. */
 export function ContactForm() {
   const { form, state, message, errors, submit } = useInquiry();
-  if (state === "sent") return <Sent />;
+  if (state === "sent") return <SentLetter />;
 
   return (
-    <form ref={form} className="st-form" action="/api/anfrage" method="post" onSubmit={submit}>
+    <form ref={form} className="st-letter" action="/api/anfrage" method="post" onSubmit={submit}>
       <input type="hidden" name="art" value="kontakt" />
       <Trap />
-      <fieldset>
-        <legend>Was interessiert Sie?</legend>
-        <div className="st-pick">
-          {modules.map(({ id }) => (
-            <label key={id}>
-              <input type="checkbox" name="thema" value={id} />
-              {id}
-            </label>
-          ))}
+      <div className="st-paper">
+        <div className="st-stamp" aria-hidden="true">
+          <Mark />
         </div>
-      </fieldset>
-      <div className="st-fields">
-        <Field name="name" label="Name" error={errors.name}>
-          {(p) => <input {...p} required maxLength={120} autoComplete="name" />}
+        <p className="st-greet">Guten Tag Herr Franke,</p>
+        <fieldset>
+          <legend>ich interessiere mich für</legend>
+          <div className="st-pick st-topics">
+            {modules.map(({ id, short }) => (
+              <label key={id}>
+                <input type="checkbox" name="thema" value={id} />
+                <span>
+                  <b>{id}</b>
+                  {short}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <Field name="nachricht" label="Das läuft bei uns nicht gut" error={errors.nachricht}>
+          {(p) => <textarea {...p} rows={4} required maxLength={4000} placeholder="z.&nbsp;B. Angebote bleiben liegen, weil keiner nachfragt" />}
         </Field>
-        <Field name="betrieb" label="Betrieb (freiwillig)" error={errors.betrieb}>
-          {(p) => <input {...p} maxLength={160} autoComplete="organization" />}
-        </Field>
-        <Field name="email" label="E-Mail" error={errors.email}>
-          {(p) => <input {...p} type="email" required maxLength={200} autoComplete="email" spellCheck={false} />}
-        </Field>
-        <Field name="telefon" label="Telefon (freiwillig)" error={errors.telefon}>
-          {(p) => <input {...p} type="tel" maxLength={40} autoComplete="tel" />}
-        </Field>
+        <p className="st-greet">Viele Grüße</p>
+        <div className="st-fields">
+          <Field name="name" label="Name" error={errors.name}>
+            {(p) => <input {...p} required maxLength={120} autoComplete="name" />}
+          </Field>
+          <Field name="email" label="E-Mail" error={errors.email}>
+            {(p) => <input {...p} type="email" required maxLength={200} autoComplete="email" spellCheck={false} />}
+          </Field>
+          <Field name="betrieb" label="Betrieb (freiwillig)" error={errors.betrieb}>
+            {(p) => <input {...p} maxLength={160} autoComplete="organization" />}
+          </Field>
+          <Field name="telefon" label="Telefon (freiwillig)" error={errors.telefon}>
+            {(p) => <input {...p} type="tel" maxLength={40} autoComplete="tel" />}
+          </Field>
+        </div>
       </div>
-      <Field name="nachricht" label="Nachricht" error={errors.nachricht}>
-        {(p) => <textarea {...p} rows={5} required maxLength={4000} />}
-      </Field>
-      <button type="submit" className="st-btn" aria-disabled={state === "sending"}>
-        <span>{state === "sending" ? "Wird gesendet …" : "Nachricht senden"}</span>
-      </button>
-      <p role="alert" className="st-err">
-        {message}
-      </p>
-      <p className="st-note">
-        Name, E-Mail und Nachricht brauche ich, um zu antworten. <PrivacyNote />
-      </p>
+      <div className="st-pocket st-blue">
+        <button type="submit" className="st-btn" aria-disabled={state === "sending"}>
+          <span>{state === "sending" ? "Wird gesendet …" : "Nachricht senden"}</span>
+        </button>
+        <p role="alert" className="st-err">
+          {message}
+        </p>
+        <p className="st-note">
+          Name, E-Mail und Nachricht brauche ich, um zu antworten. <PrivacyNote />
+        </p>
+      </div>
     </form>
   );
 }

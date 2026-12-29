@@ -68,7 +68,7 @@ export default function HomePage() {
       <section className="st-wrap st-section" aria-labelledby="rechner-t">
         <div className="st-head">
           <h2 id="rechner-t">Was bleibt bei Ihnen liegen?</h2>
-          <p>Stellen Sie Ihre Zahlen ein. Jeder Umschlag ist eine Anfrage.</p>
+          <p>Jeder Umschlag ist eine Anfrage. Stellen Sie Ihre Zahlen ein und tippen Sie an, was liegen geblieben ist.</p>
         </div>
         <Calculator />
       </section>

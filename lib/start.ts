@@ -6,6 +6,8 @@ export type Question = { q: string; a: string };
 type Module = {
   id: ModuleId;
   slug: string;
+  /** Zwei, drei Wörter für die Auswahl im Formular */
+  short: string;
   /** Eine Zeile für die Übersicht */
   line: string;
   when: string;
@@ -28,6 +30,7 @@ export const modules: Module[] = [
   {
     id: "CRM",
     slug: "crm",
+    short: "Anfragen und Angebote",
     line: "Anfragen, Angebote und Aufgaben in einer Übersicht, mit Erinnerung ans Nachfassen.",
     when: "Kommt zuerst",
     seo: "CRM mit Erinnerung ans Nachfassen",
@@ -53,6 +56,7 @@ export const modules: Module[] = [
   {
     id: "FLOW",
     slug: "flow",
+    short: "Automatische Abläufe",
     line: "Nimmt Anfragen von der Website an und gibt sie an den richtigen Mitarbeiter.",
     when: "Kommt danach",
     seo: "Website-Anfragen automatisch verteilen",
@@ -77,6 +81,7 @@ export const modules: Module[] = [
   {
     id: "INSIGHTS",
     slug: "insights",
+    short: "Zahlen und Auswertung",
     line: "Zeigt, aus welcher Quelle Aufträge kommen und wie viele Angebote angenommen werden.",
     when: "Kommt danach",
     seo: "Woher kommen Ihre Aufträge? Quellen auswerten",
@@ -104,6 +109,7 @@ export const modules: Module[] = [
   {
     id: "LOCAL",
     slug: "local",
+    short: "Google-Profil",
     line: "Hält Ihr Google-Profil aktuell und zeigt Ihnen neue Bewertungen.",
     when: "Kommt danach",
     seo: "Google-Unternehmensprofil aktuell halten",
