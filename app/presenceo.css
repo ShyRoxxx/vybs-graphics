@@ -1,6 +1,6 @@
 /*
  * PRESENCEO. Farben aus dem Logo: eisblaue Seite, weiße Flächen, Tiefblau am Anfang und am Ende jeder Startseite.
- * Knöpfe sind rund wie der Balken im Logo.
+ * Knöpfe und Balken haben die Form des Bandes im Logo: links schräg, rechts rund.
  */
 .st {
   --bg: #edf4fc;
@@ -13,12 +13,6 @@
   --act-hover: #0043b8;
   --act-fg: #ffffff;
   --tint: #dbe9fa;
-  --logo-p1: #5ec5ff;
-  --logo-p2: #4bb8ff;
-  --logo-c1: #0063ff;
-  --logo-c2: #001fcb;
-  --logo-o1: #0058ea;
-  --logo-o2: #0009a6;
   --gut: clamp(1.25rem, 4.5vw, 4rem);
   --out: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--bg);
@@ -37,13 +31,7 @@
   --act: #7cc6ff;
   --act-hover: #ade0ff;
   --act-fg: #04123a;
-  --tint: #0c2260;
-  --logo-p1: #a6e0ff;
-  --logo-p2: #7ccdff;
-  --logo-c1: #4a92ff;
-  --logo-c2: #1f5cf5;
-  --logo-o1: #2a74f5;
-  --logo-o2: #1140cf;
+  --tint: #16307a;
 }
 .st ::selection {
   background: #ade0ff;
@@ -132,13 +120,7 @@
   --act: #ade0ff;
   --act-hover: #ffffff;
   --act-fg: #002d9f;
-  --logo-p1: #a6e0ff;
-  --logo-p2: #7ccdff;
-  --logo-c1: #4a92ff;
-  --logo-c2: #1f5cf5;
-  --logo-o1: #2a74f5;
-  --logo-o2: #1140cf;
-  background: #002d9f;
+  background: linear-gradient(100deg, #002d9f 20%, #0153dd);
   color: #fff;
 }
 .st .st-blue input {
@@ -147,20 +129,29 @@
 
 /* ---------------------------------------------------------------- Knopf */
 .st-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0 1.75rem;
-  border-radius: 999px;
-  background: var(--act);
+  padding: 0 1.7rem 0 2.2rem;
   color: var(--act-fg);
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
+  isolation: isolate;
+}
+.st-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--act);
+  border-radius: 0 999px 999px 0;
+  clip-path: polygon(1.35rem 0, 100% 0, 100% 100%, 0 100%);
   transition: background-color 0.2s;
 }
-.st-btn:hover {
+.st-btn:hover::before {
   background: var(--act-hover);
 }
 .st-btn:disabled {
@@ -169,8 +160,11 @@
 }
 .st-btn-s {
   min-height: 2.75rem;
-  padding: 0 1.3rem;
+  padding: 0 1.25rem 0 1.8rem;
   font-size: 1rem;
+}
+.st-btn-s::before {
+  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%);
 }
 .st-btn-ico {
   display: inline-flex;
@@ -226,7 +220,7 @@
 }
 .st-logo {
   width: auto;
-  height: 2.375rem;
+  height: 2.125rem;
 }
 .st-brand small {
   display: block;
@@ -313,23 +307,23 @@
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
-.st-heromark {
-  width: min(84%, 23rem);
+.st-band {
+  width: min(94%, 27rem);
   height: auto;
   margin-inline: auto;
   overflow: visible;
 }
 .st-card rect {
   fill: #fff;
-  filter: drop-shadow(0 10px 18px rgb(0 28 100 / 0.2));
+  filter: drop-shadow(0 5px 9px rgb(0 28 100 / 0.22));
 }
 .st-card-t {
-  font-size: 40px;
+  font-size: 20px;
   font-weight: 700;
   fill: #061a4a;
 }
 .st-card-s {
-  font-size: 33px;
+  font-size: 16.5px;
   fill: #45587f;
 }
 .st-card circle {
@@ -338,9 +332,34 @@
 .st-card path {
   fill: none;
   stroke: #fff;
-  stroke-width: 6;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-draw {
+    stroke-dasharray: 1;
+    animation: st-draw 2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+  .st-card {
+    animation: st-fade 0.8s 1s backwards;
+  }
+  .st-card + .st-card {
+    animation-delay: 1.8s;
+  }
+}
+@keyframes st-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes st-fade {
+  from {
+    opacity: 0;
+  }
 }
 .st-ask {
   max-width: 36rem;
@@ -379,39 +398,324 @@
   font-size: 1rem;
   color: var(--fg-2);
 }
-/* ---------------------------------------------------------------- Übersicht der Teile */
-.st-rows {
-  display: grid;
-  gap: 0.75rem;
+/* ---------------------------------------------------------------- Ablauf in fünf Schritten */
+.st-steps {
+  position: relative;
 }
-.st-rows a {
+.st-steps li {
+  border-top: 1px solid var(--line);
+}
+.st-steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.st-steps h3 button {
+  width: 100%;
+  padding-block: 1.1rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-align: left;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+.st-steps h3 button:hover,
+.st-steps li[data-open="true"] h3 button {
+  color: var(--fg);
+}
+.st-steps li p {
+  max-width: 34rem;
+}
+.st-steps li > div > p {
+  padding-bottom: 1.25rem;
+  color: var(--fg-2);
+}
+.st-step-art {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0.25rem 1.25rem;
-  padding: 1.4rem 1.5rem;
-  border-radius: 1.75rem;
+  place-items: center;
+  margin-bottom: 1.25rem;
+  padding: 1.75rem 1.1rem;
+  border-radius: 1rem;
   background: var(--tint);
-  transition: background-color 0.2s;
+  font-size: 1rem;
+  line-height: 1.4;
 }
-.st-rows b {
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.st-step-art > * {
+  position: relative;
+  width: min(100%, 24rem);
 }
-.st-rows span {
-  grid-column: 1;
+.st-sheet {
+  border-radius: 0.875rem;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(6 26 74 / 0.06), 0 14px 28px -18px rgb(6 26 74 / 0.35);
 }
-.st-rows svg {
-  grid-area: 1 / 2 / 3 / 3;
-  transition: translate 0.25s var(--out);
+@media (prefers-reduced-motion: no-preference) {
+  .st-step-art > * {
+    animation: st-fade 0.35s;
+  }
 }
-.st-rows a:hover svg {
-  translate: 5px 0;
+/* Bild 1: gefunden werden */
+.st-map {
+  height: 20rem;
+  overflow: hidden;
 }
-.st-rows li:first-child a {
+.st-map > svg {
+  width: 100%;
+  height: 62%;
+  background: var(--tint);
+}
+.st-map > svg path {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 12;
+}
+.st-pin {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  color: var(--act);
+  translate: -50% 0;
+}
+.st-map-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 1.25rem;
+  color: var(--fg-2);
+}
+.st-map-card b {
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+.st-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--act);
+}
+/* Bild 2: Anfrage wird Eintrag */
+.st-capture {
+  padding-bottom: 4.5rem;
+}
+.st-webform {
+  display: grid;
+  gap: 0.35rem;
+  width: 84%;
+  padding: 1.5rem;
+}
+.st-webform b {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+.st-webform span {
+  color: var(--fg-2);
+}
+.st-webform i {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--tint);
+  font-style: normal;
+}
+.st-entry {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 74%;
+  padding: 1rem 1.25rem;
+  background: #002d9f;
+  color: #d5ecff;
+}
+.st-entry small {
+  font-size: 0.9375rem;
+  color: #ade0ff;
+}
+.st-entry b {
+  font-size: 1.25rem;
+  color: #fff;
+}
+/* Bild 3: Lead mit Angebot */
+.st-lead-card {
+  padding: 1.5rem;
+}
+.st-lead-top {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--fg-2);
+}
+.st-lead-top b {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+.st-avatar {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #ade0ff;
+  color: #061a4a;
+  font-weight: 700;
+}
+.st-stagebar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-block: 1.5rem;
+  font-size: 0.875rem;
+}
+.st-stagebar span {
+  padding: 0.5rem 0 0.5rem 0.7rem;
+  background: var(--tint);
+  color: var(--fg-2);
+  clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+}
+.st-stagebar span[data-on="true"] {
   background: #0153dd;
   color: #fff;
+}
+.st-lead-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.5rem;
+}
+.st-lead-card dt {
+  color: var(--fg-2);
+}
+.st-lead-card dd {
+  text-align: right;
+  font-weight: 650;
+}
+/* Bild 4: Erinnerung */
+.st-remind {
+  padding-block: 2.5rem 1rem;
+}
+.st-remind-back {
+  position: absolute;
+  inset: 0 12% auto;
+  height: 6rem;
+  opacity: 0.55;
+}
+.st-remind-back + .st-remind-back {
+  inset: 1.2rem 6% auto;
+  opacity: 0.8;
+}
+.st-remind-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem 1rem;
+  padding: 1.5rem;
+  color: var(--fg-2);
+}
+.st-remind-card b {
+  display: block;
+  font-size: 1.125rem;
+  color: var(--fg);
+}
+.st-bell {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--act);
+}
+.st-remind-card em {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.625rem;
+  background: #0153dd;
+  color: #fff;
+  font-style: normal;
+  font-weight: 650;
+}
+/* Bild 5: Auswertung */
+.st-insight {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+.st-insight p {
+  display: flex;
+  gap: 1.25rem;
+  color: var(--fg-2);
+}
+.st-insight p span::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.5rem;
+  border-radius: 3px;
+  background: #8fd0ff;
+}
+.st-insight p span[data-k="won"]::before {
+  background: #0153dd;
+}
+.st-insight div span {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.st-insight div i {
+  display: block;
+  height: 1.5rem;
+  border-radius: 0 99px 99px 0;
+  background: #8fd0ff;
+  overflow: hidden;
+}
+.st-insight div u {
+  display: block;
+  height: 100%;
+  border-radius: 0 99px 99px 0;
+  background: #0153dd;
+}
+
+/* ---------------------------------------------------------------- Die vier Teile */
+.st-stages {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+.st-stages ul {
+  display: grid;
+  gap: 0 2.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+}
+.st-stages a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.25rem 2.5rem 1.5rem 0;
+  border-top: 1px solid #5f86d8;
+}
+.st-stages small {
+  font-size: 1rem;
+  color: #ade0ff;
+}
+.st-stages b {
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+.st-stages span {
+  color: var(--fg-2);
+}
+.st-stages svg {
+  position: absolute;
+  right: 0;
+  top: 1.35rem;
+  transition: translate 0.25s var(--out);
+}
+.st-stages a:hover svg {
+  translate: 5px 0;
 }
 
 /* ---------------------------------------------------------------- Rechner */
@@ -421,6 +725,7 @@
 }
 .st-calc-in {
   display: grid;
+  align-content: center;
   gap: 1.25rem;
 }
 .st-slider {
@@ -473,6 +778,42 @@
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--well);
+}
+.st-pile {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+  overflow: visible;
+}
+.st-pile-floor {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.st-pile rect {
+  fill: var(--tint);
+  transition: fill 0.4s;
+}
+.st-pile g path {
+  fill: none;
+  stroke: #8db4e8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.4s;
+}
+.st-pile g[data-lost="true"] rect {
+  fill: #0153dd;
+  stroke: var(--well);
+  stroke-width: 1.5;
+}
+.st-pile g[data-lost="true"] path {
+  stroke: #9fd0ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-pile g {
+    transition: transform 0.7s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.3s;
+  }
 }
 .st-calc-out strong {
   display: block;
@@ -1186,6 +1527,11 @@
 }
 
 /* ---------------------------------------------------------------- Breiten */
+@media (max-width: 379px) {
+  .st-logo {
+    height: 1.6rem;
+  }
+}
 @media (max-width: 479px) {
   .st-header .st-btn-s {
     display: none;
@@ -1193,7 +1539,7 @@
 }
 @media (max-width: 699px) {
   .st-card {
-    transform: scale(1.3);
+    transform: scale(1.12);
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -1236,20 +1582,23 @@
     align-items: center;
     gap: 3rem;
   }
-  .st-heromark {
-    width: min(100%, 35rem);
+  .st-band {
+    width: min(100%, 38rem);
     margin-right: 0;
   }
-  .st-rows a {
-    grid-template-columns: 17rem 1fr auto;
-    padding: 1.6rem 2.75rem;
-    border-radius: 999px;
+  .st-steps {
+    min-height: 31rem;
+    padding-right: 54%;
   }
-  .st-rows span {
-    grid-column: auto;
+  .st-step-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 50%;
+    margin: 0;
+    padding: 2.5rem;
   }
-  .st-rows svg {
-    grid-area: auto;
+  .st-stages ul {
+    grid-template-columns: repeat(4, 1fr);
   }
   .st-crm-tabs {
     display: none;

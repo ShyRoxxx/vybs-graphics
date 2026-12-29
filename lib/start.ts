@@ -73,6 +73,14 @@ export const modules: Module[] = [
   },
 ];
 
+export const steps = [
+  { id: "finden", title: "Ein Kunde findet Sie", text: "Er sucht in Ihrer Gegend und stößt auf Ihren Betrieb. Dafür müssen Ihr Google-Profil, Ihre Angaben und Ihre Bewertungen stimmen." },
+  { id: "erfassen", title: "Die Anfrage landet im System", text: "Was über Ihre Website kommt, wird automatisch erfasst. Niemand muss etwas abtippen." },
+  { id: "angebot", title: "Ein Mitarbeiter übernimmt", text: "Er meldet sich beim Kunden, schreibt das Angebot und hält alles an einer Stelle fest." },
+  { id: "nachfassen", title: "Das System erinnert ans Nachfassen", text: "Liegt ein Angebot zu lange offen oder fehlt eine Rückmeldung, bekommen Sie eine Erinnerung." },
+  { id: "auswerten", title: "Sie sehen, was sich lohnt", text: "Welche Anfragen sind Aufträge geworden, und woher kamen sie?" },
+] as const;
+
 export const faq = [
   { q: "Kann ich das CRM schon nutzen?", a: "Nein, es ist noch in Planung. Wenn Sie sich melden, sagt Phillip Franke Ihnen Bescheid, sobald es losgeht." },
   { q: "Was wird es kosten?", a: "Die Preise stehen noch nicht fest. Geplant ist ein monatlicher Betrag je Teil." },
