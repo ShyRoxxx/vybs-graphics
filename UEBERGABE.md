@@ -46,7 +46,7 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - Impressum und Datenschutzerklärung stehen in `lib/legal.ts`, Grundlage sind die CRM-Texte vom 29.12.2026.
 - Handelsregister, Umsatzsteuer-Identifikationsnummer und Datenschutzbeauftragten gibt es nicht (Francisco, 12.10.2026), deshalb stehen sie nicht im Text.
 - **Abweichung:** Als Anbieter steht „Phillip Franke Grafikdesign, Auftritt als PRESENCEO“. Im CRM-Text stand im Impressum „Vybs Graphics“ und in der Datenschutzerklärung „Presenceo“.
-  Beides sind Auftrittsnamen, ein Einzelunternehmen muss mit dem Namen des Inhabers auftreten. Rechtlicher Name laut Kundenstamm.
+  Beides sind Auftrittsnamen, ein Einzelunternehmen muss mit dem Namen des Inhabers auftreten. Rechtlicher Name laut Kundenstamm. Von Francisco bestätigt am 29.12.2026.
 - **Ergänzungen, von Francisco zu prüfen:** Ziffer 6 (IP-Adresse wird für etwa zehn Minuten zur Begrenzung gehalten) und Ziffer 7 (Wahl Hell/Dunkel wird im Browser gespeichert).
 
 ## Betrieb
