@@ -65,11 +65,11 @@ export function Logo() {
   );
 }
 
-/** Startbild: das Logo als Band, oben die Anfrage, unten derselbe Kunde als Auftrag. Rollt sich einmal aus und steht dann still. */
+/** Startbild: das Logo groß. Rollt sich einmal aus und steht dann still. */
 export function HeroMark() {
   const id = useId();
   return (
-    <svg viewBox="262 300 570 516" className="st-band" role="img" aria-label="Das PRESENCEO-Logo als Band: Aus der Anfrage „Badsanierung“ oben wird unten ein Auftrag über 8.400 €.">
+    <svg viewBox="262 300 570 516" className="st-band" aria-hidden="true" focusable="false">
       <defs>
         <MarkGradients id={id} />
         <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x="200" y="280" width="680" height="620">
@@ -78,26 +78,6 @@ export function HeroMark() {
       </defs>
       <g mask={`url(#${id}-m)`}>
         <MarkPaths id={id} />
-      </g>
-      <g className="st-card">
-        <rect x="446" y="327" width="190" height="74" rx="11" />
-        <text x="464" y="359" className="st-card-t">
-          Badsanierung
-        </text>
-        <text x="464" y="383" className="st-card-s">
-          Anfrage über Google
-        </text>
-      </g>
-      <g className="st-card">
-        <rect x="470" y="538" width="190" height="74" rx="11" />
-        <text x="488" y="570" className="st-card-t">
-          Badsanierung
-        </text>
-        <text x="488" y="594" className="st-card-s">
-          Auftrag, 8.400 €
-        </text>
-        <circle cx="636" cy="575" r="11" />
-        <path d="m631 575 3.600 3.700 6.800-7" />
       </g>
     </svg>
   );

@@ -313,39 +313,10 @@
   margin-inline: auto;
   overflow: visible;
 }
-.st-card rect {
-  fill: #fff;
-  filter: drop-shadow(0 5px 9px rgb(0 28 100 / 0.22));
-}
-.st-card-t {
-  font-size: 20px;
-  font-weight: 700;
-  fill: #061a4a;
-}
-.st-card-s {
-  font-size: 16.5px;
-  fill: #45587f;
-}
-.st-card circle {
-  fill: #0153dd;
-}
-.st-card path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 @media (prefers-reduced-motion: no-preference) {
   .st-draw {
     stroke-dasharray: 1;
     animation: st-draw 2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
-  }
-  .st-card {
-    animation: st-fade 0.8s 1s backwards;
-  }
-  .st-card + .st-card {
-    animation-delay: 1.8s;
   }
 }
 @keyframes st-draw {
@@ -1535,13 +1506,6 @@
 @media (max-width: 479px) {
   .st-header .st-btn-s {
     display: none;
-  }
-}
-@media (max-width: 699px) {
-  .st-card {
-    transform: scale(1.12);
-    transform-box: fill-box;
-    transform-origin: center;
   }
 }
 @media (min-width: 560px) {

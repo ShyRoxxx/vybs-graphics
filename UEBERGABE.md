@@ -16,7 +16,7 @@ Grundlage ist Phillips Konzept vom 28.12.2026: Software für kleine und mittlere
 - **Formulare:** öffnen das E-Mail-Programm mit fertiger Nachricht. Kein Server, keine Umgebungsvariablen.
 - **Ansprache:** Besucher werden gesiezt (Francisco, 29.12.), auch in Formularen, E-Mail-Vorlagen und Demos.
 - **Gestaltung (Francisco, 29.12.):** Grundlage ist die Fassung d0d70ad, nur ruhiger. Raus sind das Band durch den Ablauf, „Vier Bausteine, ein
-  System“ und „Nimm, was du brauchst“. Reihenfolge: Startbild mit Band und zwei Karten, CRM als Programmfenster, fünf Schritte zum Durchklicken,
+  System“ und „Nimm, was du brauchst“. Reihenfolge: Startbild mit Band (ohne Karten und Text darin), CRM als Programmfenster, fünf Schritte zum Durchklicken,
   die vier Teile auf Blau, Rechner mit Umschlägen, Anfrage und Fragen. Das Band rollt sich einmal aus, sonst bewegt sich nur, was man bedient.
 - **Alte Seiten** (Leistungen, Portfolio, FAQ, Über mich, kostenloses Beispiel) sind entfernt und werden weitergeleitet (`next.config.ts`).
   Bilder und Texte liegen noch in der Git-Historie von `main`.
