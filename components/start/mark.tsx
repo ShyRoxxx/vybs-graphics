@@ -60,7 +60,8 @@ export function Logo() {
         <MarkGradients id={id} />
       </defs>
       <MarkPaths id={id} />
-      <path d={WORD} fill="currentColor" />
+      {/* mittig zum ganzen Zeichen samt Spitze, sonst wirkt das „P“ abgesackt */}
+      <path d={WORD} transform="translate(0 98)" fill="currentColor" />
     </svg>
   );
 }
